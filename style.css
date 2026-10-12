@@ -618,9 +618,41 @@ pre, code { font-family: var(--font-mono); }
    ========================================================================== */
 .shopify-cards-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
     gap: 24px;
     margin-bottom: 40px;
+}
+
+/* Horizontal slider option on narrow/medium viewports for smooth swipe/scroll */
+@media (max-width: 1200px) {
+    .shopify-cards-grid {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 16px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+        scrollbar-color: var(--accent-shopify) var(--bg-surface);
+    }
+
+    .shopify-cards-grid::-webkit-scrollbar {
+        height: 6px;
+    }
+
+    .shopify-cards-grid::-webkit-scrollbar-track {
+        background: var(--bg-surface);
+        border-radius: 4px;
+    }
+
+    .shopify-cards-grid::-webkit-scrollbar-thumb {
+        background: var(--accent-shopify);
+        border-radius: 4px;
+    }
+
+    .shopify-card {
+        flex: 0 0 340px;
+        scroll-snap-align: start;
+    }
 }
 
 .shopify-card {
@@ -1576,10 +1608,6 @@ pre, code { font-family: var(--font-mono); }
    RESPONSIVE DESIGN
    ========================================================================== */
 @media (max-width: 1024px) {
-    .shopify-cards-grid {
-        grid-template-columns: 1fr;
-    }
-
     .shopify-hero-banner {
         grid-template-columns: 1fr;
         padding: 32px 28px;

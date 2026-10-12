@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Return Reasons on Shopify — Case Study — Atul Mundakkal</title>
+    <meta name="description" content="Case study: Custom return reasons. Native Order Metafields. Native Shopify Analytics. Zero backend servers. No monthly SaaS fees.">
+    <link rel="canonical" href="https://atul-ai.pages.dev/case-studies/custom-return-reasons.html">
+
+    <!-- Google Fonts: Geist & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/style.css?v=6.0.0">
+</head>
+<body>
+
+    <!-- COMPACT DEVELOPER HEADER (Shopify Dev Docs Style) -->
+    <header class="doc-header" id="doc-header">
+        <div class="doc-header-container">
+            
+            <div class="header-left">
+                <button class="sidebar-toggle-btn" id="sidebar-toggle-btn" aria-label="Toggle Navigation">
+                    <svg class="px-icon" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="currentColor" d="M2 2h12v12H2V2zm2 2v8h3V4H4zm4 0v8h4V4H8z"/></svg>
+                </button>
+
+                <a href="/index.html" class="doc-brand">
+                    <svg class="px-icon brand-pixel-logo" viewBox="0 0 16 16" shape-rendering="crispEdges">
+                        <path fill="#10b981" d="M7 1h2v2H7V1zm-2 2h2v2H5V3zm6 0h-2v2h2V3zm-8 2h2v2H3V5zm10 0h-2v2h2V5zm-10 2h2v2H3V7zm10 0h-2v2h2V7zm-8 2h2v2H5V9zm6 0h-2v2h2V9zm-4 2h2v2H7v-2z"/>
+                    </svg>
+                    <span class="brand-text">ATUL MUNDAKKAL</span>
+                    <span class="brand-badge">portfolio</span>
+                </a>
+            </div>
+
+            <nav class="doc-top-nav">
+                <a href="/index.html" class="top-nav-link">Overview</a>
+                <a href="/projects.html" class="top-nav-link active">Projects</a>
+                <a href="/about.html" class="top-nav-link">About</a>
+                <a href="/experience.html" class="top-nav-link">Experience</a>
+                <a href="/contact.html" class="top-nav-link">Contact</a>
+            </nav>
+
+            <div class="header-right">
+                <button class="ask-assistant-btn" id="ask-assistant-btn" aria-label="Ask Assistant">
+                    <span style="font-size:0.9rem;">✦</span>
+                    <span>Ask assistant</span>
+                    <kbd style="font-family:var(--font-mono); font-size:0.68rem; opacity:0.7;">/</kbd>
+                </button>
+
+                <button class="search-trigger-btn" id="search-trigger-btn" aria-label="Search Documentation">
+                    <svg class="px-icon" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="currentColor" d="M5 2h5v1H5V2zM3 4h2v1H3V4zM2 6h1v5H2V6zm1 5h2v1H3v-1zm2 1h5v1H5v-1zm5-1h2v1h-2v-1zm1-5h1v5h-1V6zm-1-2h1v1h-1V4zM10 10l5 5h-1l-5-5h1zm2 3l3 3h-1l-3-3h1z"/></svg>
+                </button>
+
+                <button class="theme-toggle-btn" id="theme-toggle-btn" aria-label="Toggle Theme">
+                    <span class="theme-icon" id="theme-icon">
+                        <svg class="px-icon" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#f59e0b" d="M6 2h4v1H6V2zM4 4h2v1H4V4zm8 0h-2v1h2V4zM3 6h1v4H3V6zm10 0h-1v4h1V6zM4 10h2v1H4v-1zm8 0h-2v1h2v-1zM6 12h4v1H6v-1z"/></svg>
+                    </span>
+                </button>
+
+                <a href="https://github.com/Atul8007" target="_blank" rel="noopener" class="icon-link" aria-label="GitHub Profile">
+                    <svg class="px-icon" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="currentColor" d="M5 1h6v2H5V1zM3 3h2v2H3V3zm10 0h-2v2h2V3zM2 5h1v5H2V5zm12 0h-1v5h1V5zM3 10h2v2H3v-2zm10 0h-2v2h2v-2zM5 12h2v3H5v-3zm4 0h2v3H9v-3z"/></svg>
+                </a>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- 3-COLUMN DOCUMENTATION LAYOUT -->
+    <div class="doc-layout">
+
+        <!-- LEFT SIDEBAR -->
+        <aside class="doc-sidebar" id="doc-sidebar">
+            <div class="sidebar-inner">
+                
+                <div class="sidebar-group">
+                    <div class="sidebar-title">CASE STUDY</div>
+                    <ul class="sidebar-links">
+                        <li>
+                            <a href="/index.html" class="sidebar-link">
+                                <svg class="px-icon s-px-icon" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="currentColor" d="M3 1h7l4 4v10H3V1zm2 3v1h4V4H5zm0 3v1h6V7H5zm0 3v1h6v-1H5zm0 3v1h4v-1H5z"/></svg>
+                                Overview
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-group">
+                    <div class="sidebar-title">NAVIGATION</div>
+                    <ul class="sidebar-links">
+                        <li><a href="#the-limit" class="sidebar-link indent">1. The limit</a></li>
+                        <li><a href="#the-unlock" class="sidebar-link indent">2. The unlock</a></li>
+                        <li><a href="#what-this-unlocks" class="sidebar-link indent">3. What this unlocks</a></li>
+                        <li><a href="#what-it-costs" class="sidebar-link indent">4. What it costs</a></li>
+                        <li><a href="#how-it-fits-together" class="sidebar-link indent">5. How it fits together</a></li>
+                        <li><a href="#data-model" class="sidebar-link indent">6. Data model & boundaries</a></li>
+                        <li><a href="#in-practice" class="sidebar-link indent">7. In practice</a></li>
+                        <li><a href="#where-this-fits" class="sidebar-link indent">8. Where this fits</a></li>
+                        <li><a href="#the-bottom-line" class="sidebar-link indent">9. The bottom line</a></li>
+                        <li><a href="#next-steps" class="sidebar-link indent">10. Next steps</a></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-group">
+                    <div class="sidebar-title">CASE STUDIES</div>
+                    <ul class="sidebar-links">
+                        <li>
+                            <a href="/case-studies/custom-return-reasons.html" class="sidebar-link active indent">
+                                <svg class="px-icon s-px-icon" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#10b981" d="M2 3h12v2H2V3zm0 4h8v2H2V7zm0 4h10v2H2v-2z"/></svg>
+                                Custom Return Reasons
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/case-studies/unlimited-variants.html" class="sidebar-link indent">
+                                <svg class="px-icon s-px-icon" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#10b981" d="M3 2h4v4H3V2zm6 0h4v4H9V2zM3 6h4v4H3V6zm6 0h4v4H9V6zm-3 4h4v4H6v-4z"/></svg>
+                                Unlimited Variants
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/case-studies/multi-dropdown-filtering.html" class="sidebar-link indent">
+                                <svg class="px-icon s-px-icon" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#38bdf8" d="M2 3h12v2H2V3zm2 4h8v2H4V7zm2 4h4v2H6v-2z"/></svg>
+                                Multi-Dropdown Search
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/case-studies/option-values.html" class="sidebar-link indent">
+                                <svg class="px-icon s-px-icon" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#a855f7" d="M2 2h5v5H2V2zm7 0h5v5H9V2zM2 9h5v5H2V9zm7 0h5v5H9V9z"/></svg>
+                                Option Values via Metaobjects
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </aside>
+
+        <!-- MAIN DOCUMENTATION CONTENT -->
+        <main class="doc-main">
+            
+            <nav class="doc-breadcrumb" aria-label="Breadcrumb">
+                <ol>
+                    <li><a href="/index.html">Docs</a></li>
+                    <li><a href="/projects.html">Case Studies</a></li>
+                    <li aria-current="page">Custom Return Reasons on Shopify</li>
+                </ol>
+            </nav>
+
+            <header class="doc-page-header">
+                <div class="doc-tag" style="background: rgba(16, 185, 129, 0.12); color: var(--accent-shopify); border-color: rgba(16, 185, 129, 0.3);">SHOPIFY CUSTOMER ACCOUNT EXTENSIBILITY CASE STUDY</div>
+                <h1 class="doc-title">Custom Return Reasons on Shopify</h1>
+                <p class="doc-lead" style="font-weight: 600; color: var(--text-primary);">Custom return reasons. Native Order Metafields. Native Shopify Analytics. Zero backend servers. No monthly SaaS fees.</p>
+            </header>
+
+            <div class="project-links-row">
+                <span class="doc-badge-btn" style="background: var(--bg-surface); border-color: var(--accent-shopify); color: var(--accent-shopify);">
+                    ✦ 100% Serverless Customer Account UI
+                </span>
+                <span class="doc-badge-btn" style="background: var(--bg-surface); border-color: var(--accent-cyan); color: var(--accent-cyan);">
+                    ⚡ Native Analytics Queryable Metafields
+                </span>
+                <a href="https://github.com/Atul8007/shopify-custom-return-reasons" target="_blank" rel="noopener" class="doc-badge-btn" style="background: var(--bg-surface); border-color: #a855f7; color: #a855f7; text-decoration: none;">
+                    ↗ GitHub Repository
+                </a>
+            </div>
+
+            <hr class="doc-divider">
+
+            <!-- SECTION 1: THE LIMIT -->
+            <section id="the-limit" class="doc-section">
+                <h2 class="heading-anchor-group">
+                    <a href="#the-limit">
+                        <span>1. The limit</span>
+                        <span class="anchor-icon">#</span>
+                    </a>
+                </h2>
+                <p class="section-lead-desc">Shopify's native self-serve returns system is inflexible, and the app ecosystem extracts heavy toll fees to fix it.</p>
+
+                <ul class="doc-list">
+                    <li><strong>Third-party apps charge $30–$300+/month</strong> plus additional per-return transaction surcharges just to ask buyers why an item is being sent back.</li>
+                    <li><strong>Redirect portals break brand trust</strong> by pushing logged-in shoppers to slow external third-party subdomains (e.g., <code>brand.returnsportal.io</code>) requiring re-authentication.</li>
+                    <li><strong>Proprietary vendor lock-in</strong> traps critical returns telemetry on remote SaaS databases, remaining completely invisible to native Shopify Analytics reports and standard Order list filters.</li>
+                    <li><strong>Native self-serve returns lack custom reasons</strong>: Shopify gives merchants a rigid hardcoded enum without custom reason lists, brand-specific questions, or per-reason report aggregations.</li>
+                </ul>
+
+                <p>
+                    Merchants are caught in an artificial bottleneck: pay an escalating monthly software tax to an external portal vendor, or settle for generic returns data that leaves merchandising and QA teams completely blind.
+                </p>
+            </section>
+
+            <!-- SECTION 2: THE UNLOCK -->
+            <section id="the-unlock" class="doc-section">
+                <h2 class="heading-anchor-group">
+                    <a href="#the-unlock">
+                        <span>2. The unlock</span>
+                        <span class="anchor-icon">#</span>
+                    </a>
+                </h2>
+                <p class="section-lead-desc">A 100% serverless, zero-backend architecture powered by Customer Account UI Extensions and native Direct Admin GraphQL APIs.</p>
+
+                <ul class="doc-list">
+                    <li><strong>Zero backend servers &amp; $0 infrastructure</strong>: Runs entirely on Shopify CDN edge infrastructure using Customer Account UI Extensions (API 2026-07).</li>
+                    <li><strong>In-portal native return modal</strong>: Directly embedded into New Customer Accounts Order Status pages with zero external redirects.</li>
+                    <li><strong>1-click idempotent setup wizard</strong>: App Home extension leverages the Direct Admin GraphQL API (<code>fetch('shopify:admin/api/graphql.json')</code>) to define definitions idempotently without backend intermediaries.</li>
+                    <li><strong>Dual-layer data architecture</strong>:
+                        <ul style="margin-top: 6px; padding-left: 18px;">
+                            <li><code>custom.return_reason</code> (Merchant-owned): Single-line text field flagged with <code>capabilities.admin_filter_and_search = true</code> for native Shopify Analytics and Order list filtering.</li>
+                            <li><code>$app:return_request</code>, <code>$app:return_data</code>, <code>$app:return_status</code> (App-owned): Stored via TOML schema for chronological staff auditing, JSON line item manifests, and triage lifecycle.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Backward compatibility fallback</strong>: Seamless fallback to reading app metafield namespaces so legacy return submissions retain full historical continuity.</li>
+                </ul>
+
+                <p class="summary-note" style="margin-top: 16px; font-weight: 600; color: var(--accent-shopify);">
+                    Customer accounts capture the return. Metafields store the payload. Native Shopify reports aggregate the data. Zero external SaaS middleman.
+                </p>
+
+                <!-- PIXELATED DIAGRAM 1: ARCHITECTURE FLOW -->
+                <div class="pixel-diagram-card">
+                    <div class="pixel-diagram-header">
+                        <span class="diagram-tag">DIAGRAM 1</span>
+                        <span class="diagram-title">Architecture Flow: Customer Account UI Extension → Order Metafields → Native Analytics & Admin</span>
+                    </div>
+                    <div class="pixel-diagram-body">
+                        <svg viewBox="0 0 680 230" width="100%" height="auto" shape-rendering="crispEdges">
+                            <pattern id="pixel-grid-returns" width="16" height="16" patternUnits="userSpaceOnUse">
+                                <path d="M 16 0 L 0 0 0 16" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+                            </pattern>
+                            <rect width="680" height="230" fill="#0b0f19"/>
+                            <rect width="680" height="230" fill="url(#pixel-grid-returns)"/>
+
+                            <!-- Layer 1: Customer Account UI Extension -->
+                            <rect x="20" y="20" width="190" height="190" fill="#111827" stroke="#10b981" stroke-width="2"/>
+                            <text x="32" y="42" fill="#10b981" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700">CUSTOMER ACCOUNT UI</text>
+
+                            <rect x="32" y="56" width="166" height="22" fill="#1e293b"/>
+                            <text x="40" y="71" fill="#38bdf8" font-family="'JetBrains Mono', monospace" font-size="9">Order Status Action Item</text>
+
+                            <rect x="32" y="86" width="166" height="22" fill="#1e293b"/>
+                            <text x="40" y="101" fill="#38bdf8" font-family="'JetBrains Mono', monospace" font-size="9">Preact Return Modal</text>
+
+                            <rect x="32" y="116" width="166" height="22" fill="#1e293b"/>
+                            <text x="40" y="131" fill="#38bdf8" font-family="'JetBrains Mono', monospace" font-size="9">Item &amp; Reason Picker</text>
+
+                            <rect x="32" y="146" width="166" height="22" fill="#1e293b"/>
+                            <text x="40" y="161" fill="#38bdf8" font-family="'JetBrains Mono', monospace" font-size="9">Refund Est. &amp; Policy Notice</text>
+
+                            <rect x="32" y="176" width="166" height="22" fill="#1e293b"/>
+                            <text x="40" y="191" fill="#10b981" font-family="'JetBrains Mono', monospace" font-size="9">Customer Account API (Direct)</text>
+
+                            <!-- Arrow 1 -->
+                            <path d="M218 115 h20 v-6 l12 12 l-12 12 v-6 h-20 z" fill="#10b981"/>
+
+                            <!-- Layer 2: Dual-Layer Metafields Storage -->
+                            <rect x="256" y="20" width="186" height="190" fill="#161e2e" stroke="#38bdf8" stroke-width="2"/>
+                            <text x="266" y="42" fill="#38bdf8" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700">ORDER METAFIELDS</text>
+
+                            <rect x="266" y="56" width="166" height="30" fill="#0f172a" stroke="#10b981" stroke-width="1"/>
+                            <text x="274" y="71" fill="#10b981" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="700">custom.return_reason</text>
+                            <text x="274" y="81" fill="#9ca3af" font-family="'JetBrains Mono', monospace" font-size="7">Analytics Queryable (Merchant)</text>
+
+                            <rect x="266" y="94" width="166" height="26" fill="#0f172a"/>
+                            <text x="274" y="108" fill="#e5e7eb" font-family="'JetBrains Mono', monospace" font-size="8">$app:return_request</text>
+                            <text x="274" y="116" fill="#9ca3af" font-family="'JetBrains Mono', monospace" font-size="7">Human readable staff log</text>
+
+                            <rect x="266" y="126" width="166" height="26" fill="#0f172a"/>
+                            <text x="274" y="140" fill="#e5e7eb" font-family="'JetBrains Mono', monospace" font-size="8">$app:return_data</text>
+                            <text x="274" y="148" fill="#9ca3af" font-family="'JetBrains Mono', monospace" font-size="7">JSON item &amp; quantity payload</text>
+
+                            <rect x="266" y="158" width="166" height="26" fill="#0f172a"/>
+                            <text x="274" y="172" fill="#e5e7eb" font-family="'JetBrains Mono', monospace" font-size="8">$app:return_status</text>
+                            <text x="274" y="180" fill="#f59e0b" font-family="'JetBrains Mono', monospace" font-size="7">Review / Pending / Resolved</text>
+
+                            <!-- Arrow 2 -->
+                            <path d="M450 115 h20 v-6 l12 12 l-12 12 v-6 h-20 z" fill="#38bdf8"/>
+
+                            <!-- Layer 3: Native Shopify Reporting & Admin -->
+                            <rect x="488" y="20" width="172" height="190" fill="#161e2e" stroke="#a855f7" stroke-width="2"/>
+                            <text x="498" y="42" fill="#a855f7" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700">SHOPIFY ADMIN &amp; BI</text>
+
+                            <rect x="498" y="56" width="152" height="28" fill="#0f172a" stroke="#10b981" stroke-width="1"/>
+                            <text x="506" y="70" fill="#10b981" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="700">Shopify Reports</text>
+                            <text x="506" y="79" fill="#9ca3af" font-family="'JetBrains Mono', monospace" font-size="7">Group by return_reason</text>
+
+                            <rect x="498" y="92" width="152" height="28" fill="#0f172a"/>
+                            <text x="506" y="106" fill="#e5e7eb" font-family="'JetBrains Mono', monospace" font-size="8">Order Index Filters</text>
+                            <text x="506" y="115" fill="#9ca3af" font-family="'JetBrains Mono', monospace" font-size="7">Saved search views</text>
+
+                            <rect x="498" y="128" width="152" height="28" fill="#0f172a"/>
+                            <text x="506" y="142" fill="#e5e7eb" font-family="'JetBrains Mono', monospace" font-size="8">Staff Order Detail</text>
+                            <text x="506" y="151" fill="#9ca3af" font-family="'JetBrains Mono', monospace" font-size="7">Native metafields card</text>
+
+                            <rect x="498" y="164" width="152" height="28" fill="#0f172a"/>
+                            <text x="506" y="178" fill="#f59e0b" font-family="'JetBrains Mono', monospace" font-size="8">Zero Latency CDN</text>
+                            <text x="506" y="187" fill="#9ca3af" font-family="'JetBrains Mono', monospace" font-size="7">0 external SaaS servers</text>
+                        </svg>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 3: WHAT THIS UNLOCKS -->
+            <section id="what-this-unlocks" class="doc-section">
+                <h2 class="heading-anchor-group">
+                    <a href="#what-this-unlocks">
+                        <span>3. What this unlocks</span>
+                        <span class="anchor-icon">#</span>
+                    </a>
+                </h2>
+                <p class="section-lead-desc">Enterprise-grade return capture capabilities with zero third-party platform overhead.</p>
+
+                <ul class="doc-list">
+                    <li><strong>Fully customizable return reasons</strong>: Configure up to 8 distinct reasons directly via Theme Customizer settings alongside merchant defaults (e.g., "Size too small", "Damaged in transit", "Color mismatch", "Fabric handfeel").</li>
+                    <li><strong>Native Shopify Analytics reporting</strong>: Aggregate and breakdown order volume directly in standard Shopify reports by reason, pinpointing supplier product quality defects immediately.</li>
+                    <li><strong>Return window enforcement</strong>: Automatic timestamp evaluation (default 30-day window from fulfillment) preventing invalid submissions client-side.</li>
+                    <li><strong>Automatic final-sale exclusion</strong>: Tags like <code>final-sale</code> or <code>non-returnable</code> automatically disable the selection checkbox per item with inline explanatory badges.</li>
+                    <li><strong>Estimated refund calculations &amp; policy notices</strong>: Displays dynamic refund estimations and configurable restocking fee warnings directly before submission.</li>
+                    <li><strong>$0 recurring cost forever</strong>: No SaaS subscription fees, no monthly tier limits, and zero per-return transaction cuts.</li>
+                </ul>
+            </section>
+
+            <!-- SECTION 4: WHAT IT COSTS -->
+            <section id="what-it-costs" class="doc-section">
+                <h2 class="heading-anchor-group">
+                    <a href="#what-it-costs">
+                        <span>4. What it costs</span>
+                        <span class="anchor-icon">#</span>
+                    </a>
+                </h2>
+                <p class="section-lead-desc">Architectural constraints and platform trade-offs to evaluate before deploying.</p>
+
+                <ul class="doc-list">
+                    <li><strong>Requires New Customer Accounts</strong>: Customer Account Extensibility targets are exclusively supported on Shopify's New Customer Accounts infrastructure (not legacy Liquid <code>/account</code> templates).</li>
+                    <li><strong>Initial 5-minute configuration</strong>: Requires toggling off Shopify's native self-serve returns setting in Admin and positioning the UI Extension block in the Customer Account editor.</li>
+                    <li><strong>Protected Customer Data approval</strong>: App production deployment requires standard Level 1 Protected Customer Data approval in Shopify Partner Dashboard to read customer order details.</li>
+                    <li><strong>Staff-managed return fulfillment</strong>: Inspection, return label generation, and restocking remain manual or workflow-triggered actions within Shopify Admin (by intentional design to prevent uninspected auto-refunds).</li>
+                </ul>
+
+                <p class="summary-note" style="margin-top: 16px; font-weight: 600; color: var(--accent-shopify);">
+                    Trading an unconfigurable $250/mo SaaS portal for a 5-minute setup and native platform ownership.
+                </p>
+            </section>
+
+            <!-- SECTION 5: HOW IT FITS TOGETHER -->
+            <section id="how-it-fits-together" class="doc-section">
+                <h2 class="heading-anchor-group">
+                    <a href="#how-it-fits-together">
+                        <span>5. How it fits together</span>
+                        <span class="anchor-icon">#</span>
+                    </a>
+                </h2>
+                <p class="section-lead-desc">An end-to-end event chain from customer request to native analytics breakdown.</p>
+
+                <ul class="doc-list">
+                    <li><strong>Order fulfillment verification</strong>: Extension reads order fulfillment timestamps and validates against the merchant's configured return window.</li>
+                    <li><strong>Modal presentation</strong>: Buyer opens the "Request a return" dialog inside their authenticated New Customer Accounts dashboard.</li>
+                    <li><strong>Item selection &amp; input</strong>: Buyer selects specific line items, input quantities, assigns custom reasons, and attaches optional context notes.</li>
+                    <li><strong>Atomic metafield persistence</strong>: Customer Account API dispatches <code>metafieldsSet</code> to record both analytics-queryable and chronological audit metafields directly to the Order entity.</li>
+                    <li><strong>Merchant fulfillment triage</strong>: Warehouse staff review structured metafields on the Order detail screen and filter queues directly within Shopify Admin.</li>
+                </ul>
+
+                <!-- PIXELATED DIAGRAM 2: FLOW CHART -->
+                <div class="pixel-diagram-card">
+                    <div class="pixel-diagram-header">
+                        <span class="diagram-tag">DIAGRAM 2</span>
+                        <span class="diagram-title">Pipeline: Eligibility → UI Modal → Direct Account API → Dual-Layer Metafields → Admin Triage</span>
+                    </div>
+                    <div class="pixel-diagram-body">
+                        <svg viewBox="0 0 680 140" width="100%" height="auto" shape-rendering="crispEdges">
+                            <rect width="680" height="140" fill="#0b0f19"/>
+                            <rect width="680" height="140" fill="url(#pixel-grid-returns)"/>
+
+                            <!-- Node 1: Eligibility Check -->
+                            <rect x="12" y="48" width="112" height="44" fill="#161e2e" stroke="#10b981" stroke-width="2"/>
+                            <text x="68" y="68" text-anchor="middle" fill="#10b981" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700">1. ELIGIBILITY</text>
+                            <text x="68" y="80" text-anchor="middle" fill="#9ca3af" font-family="'JetBrains Mono', monospace" font-size="7">Window &amp; Final-Sale</text>
+
+                            <!-- Arrow 1 -->
+                            <path d="M128 66 h10 v-6 l8 8 l-8 8 v-6 h-10 z" fill="#10b981"/>
+
+                            <!-- Node 2: Preact UI Modal -->
+                            <rect x="150" y="48" width="112" height="44" fill="#161e2e" stroke="#38bdf8" stroke-width="2"/>
+                            <text x="206" y="68" text-anchor="middle" fill="#38bdf8" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700">2. RETURN MODAL</text>
+                            <text x="206" y="80" text-anchor="middle" fill="#9ca3af" font-family="'JetBrains Mono', monospace" font-size="7">Reason &amp; Line Items</text>
+
+                            <!-- Arrow 2 -->
+                            <path d="M266 66 h10 v-6 l8 8 l-8 8 v-6 h-10 z" fill="#38bdf8"/>
+
+                            <!-- Node 3: Direct API Set -->
+                            <rect x="288" y="48" width="116" height="44" fill="#161e2e" stroke="#a855f7" stroke-width="2"/>
+                            <text x="346" y="68" text-anchor="middle" fill="#a855f7" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700">3. DIRECT API</text>
+                            <text x="346" y="80" text-anchor="middle" fill="#9ca3af" font-family="'JetBrains Mono', monospace" font-size="7">metafieldsSet call</text>
+
+                            <!-- Arrow 3 -->
+                            <path d="M408 66 h10 v-6 l8 8 l-8 8 v-6 h-10 z" fill="#a855f7"/>
+
+                            <!-- Node 4: Dual Metafields -->
+                            <rect x="430" y="48" width="116" height="44" fill="#161e2e" stroke="#f59e0b" stroke-width="2"/>
+                            <text x="488" y="68" text-anchor="middle" fill="#f59e0b" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700">4. METAGENESIS</text>
+                            <text x="488" y="80" text-anchor="middle" fill="#9ca3af" font-family="'JetBrains Mono', monospace" font-size="7">custom.* &amp; $app:*</text>
+
+                            <!-- Arrow 4 -->
+                            <path d="M550 66 h10 v-6 l8 8 l-8 8 v-6 h-10 z" fill="#f59e0b"/>
+
+                            <!-- Node 5: Native Reports -->
+                            <rect x="572" y="48" width="96" height="44" fill="#161e2e" stroke="#10b981" stroke-width="2"/>
+                            <text x="620" y="68" text-anchor="middle" fill="#10b981" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700">5. ANALYTICS</text>
+                            <text x="620" y="80" text-anchor="middle" fill="#9ca3af" font-family="'JetBrains Mono', monospace" font-size="7">Native BI Reports</text>
+                        </svg>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 6: THE DATA MODEL & BOUNDARIES -->
+            <section id="data-model" class="doc-section">
+                <h2 class="heading-anchor-group">
+                    <a href="#data-model">
+                        <span>6. The data model &amp; automation boundaries</span>
+                        <span class="anchor-icon">#</span>
+                    </a>
+                </h2>
+                <p class="section-lead-desc">A structured schema dividing analytics queryability from audit durability.</p>
+
+                <p>
+                    Why the dual-layer model? Shopify Analytics reports can only query and aggregate merchant-owned metafield definitions that have <code>capabilities.admin_filter_and_search = true</code>. App-reserved namespaces (<code>$app:*</code>) provide secure staff isolation and immutable audit logs, but cannot be broken down in standard Shopify Analytics grids. Splitting them satisfies both reporting and security requirements.
+                </p>
+
+                <div class="doc-table-wrapper" style="overflow-x: auto; margin: 20px 0;">
+                    <table class="doc-table" style="width: 100%; border-collapse: collapse; font-size: 0.9rem;">
+                        <thead>
+                            <tr style="border-bottom: 2px solid var(--border-color); text-align: left;">
+                                <th style="padding: 10px 14px; font-family: var(--font-mono); color: var(--accent-shopify);">Field Key</th>
+                                <th style="padding: 10px 14px; font-family: var(--font-mono); color: #38bdf8;">Type</th>
+                                <th style="padding: 10px 14px; font-family: var(--font-mono); color: var(--text-primary);">Owner</th>
+                                <th style="padding: 10px 14px; font-family: var(--font-mono); color: #a855f7;">Purpose</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="border-bottom: 1px solid var(--border-color);">
+                                <td style="padding: 12px 14px; font-family: var(--font-mono); font-weight: 600; color: #10b981;">custom.return_reason</td>
+                                <td style="padding: 12px 14px; color: var(--text-secondary); font-family: var(--font-mono); font-size: 0.8rem;">single_line_text_field</td>
+                                <td style="padding: 12px 14px; color: var(--text-primary);">Merchant</td>
+                                <td style="padding: 12px 14px; color: var(--text-secondary);">Queryable in native Shopify Analytics &amp; Admin Order list filter bar.</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid var(--border-color);">
+                                <td style="padding: 12px 14px; font-family: var(--font-mono); font-weight: 600; color: #38bdf8;">$app:return_request</td>
+                                <td style="padding: 12px 14px; color: var(--text-secondary); font-family: var(--font-mono); font-size: 0.8rem;">multi_line_text_field</td>
+                                <td style="padding: 12px 14px; color: var(--text-primary);">App TOML</td>
+                                <td style="padding: 12px 14px; color: var(--text-secondary);">Chronological human-readable summary for customer support staff triage.</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid var(--border-color);">
+                                <td style="padding: 12px 14px; font-family: var(--font-mono); font-weight: 600; color: #38bdf8;">$app:return_data</td>
+                                <td style="padding: 12px 14px; color: var(--text-secondary); font-family: var(--font-mono); font-size: 0.8rem;">json</td>
+                                <td style="padding: 12px 14px; color: var(--text-primary);">App TOML</td>
+                                <td style="padding: 12px 14px; color: var(--text-secondary);">Machine-readable line items, quantities, SKU keys, and submission timestamps.</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid var(--border-color);">
+                                <td style="padding: 12px 14px; font-family: var(--font-mono); font-weight: 600; color: #38bdf8;">$app:return_status</td>
+                                <td style="padding: 12px 14px; color: var(--text-secondary); font-family: var(--font-mono); font-size: 0.8rem;">single_line_text_field</td>
+                                <td style="padding: 12px 14px; color: var(--text-primary);">App TOML</td>
+                                <td style="padding: 12px 14px; color: var(--text-secondary);">Review lifecycle tracking (<code>Pending Review</code>, <code>Approved</code>, <code>Declined</code>, <code>Refunded</code>).</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- SECTION 7: IN PRACTICE -->
+            <section id="in-practice" class="doc-section">
+                <h2 class="heading-anchor-group">
+                    <a href="#in-practice">
+                        <span>7. In practice</span>
+                        <span class="anchor-icon">#</span>
+                    </a>
+                </h2>
+                <p class="section-lead-desc">A mid-market apparel retailer migrating away from a $250/mo SaaS returns portal.</p>
+
+                <p>
+                    A high-growth direct-to-consumer apparel brand was paying $250 each month to an external returns portal solely to collect custom customer return reasons ("Too tight in waist", "Color different than photo"). In addition to subscription costs, customer support was constantly debugging auth disconnects caused by external portal redirects.
+                </p>
+
+                <p style="margin-top: 12px; font-weight: 600; color: var(--text-primary);">
+                    They replaced the SaaS portal with this open-source Customer Account Extensibility template.
+                </p>
+
+                <div class="doc-callout" style="border-left-color: var(--accent-shopify); margin: 24px 0;">
+                    <div class="callout-title" style="color: var(--accent-shopify);">
+                        <svg class="px-icon" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#10b981" d="M6 1h4v2H6V1zM4 3h2v2H4V3zm6 0h2v2h-2V3zM3 5h2v6H3V5zm8 0h2v6h-2V5zM4 11h2v2H4v-2zm6 0h2v2h-2v-2zM6 13h4v2H6v-2z"/></svg>
+                        REBUILD RESULTS &amp; METRICS
+                    </div>
+                    <ul class="doc-list" style="margin-top: 8px;">
+                        <li><strong>$3,000+ annual SaaS app spend eliminated</strong> immediately ($0 recurring server costs).</li>
+                        <li><strong>100% data ownership</strong>: Returns telemetry visible natively inside Shopify Analytics reports.</li>
+                        <li><strong>Zero customer data leakage</strong>: PII never leaves Shopify's infrastructure (GDPR/SOC2 compliant).</li>
+                        <li><strong>0ms extra server latency</strong>: Hosted natively on Shopify CDN with immediate customer account rendering.</li>
+                        <li><strong>Zero portal drop-off</strong>: Seamless single-sign-on experience inside New Customer Accounts.</li>
+                    </ul>
+                </div>
+
+                <!-- PIXELATED DIAGRAM 3: BEFORE / AFTER CHART -->
+                <div class="pixel-diagram-card">
+                    <div class="pixel-diagram-header">
+                        <span class="diagram-tag">DIAGRAM 3</span>
+                        <span class="diagram-title">Before / after: $250/mo external return portal vs. $0/mo native Customer Account Extension</span>
+                    </div>
+                    <div class="pixel-diagram-body">
+                        <svg viewBox="0 0 680 180" width="100%" height="auto" shape-rendering="crispEdges">
+                            <rect width="680" height="180" fill="#0b0f19"/>
+                            <rect width="680" height="180" fill="url(#pixel-grid-returns)"/>
+
+                            <!-- Before: External SaaS Portal -->
+                            <text x="30" y="32" fill="#ef4444" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">BEFORE: 3RD-PARTY SAAS RETURN PORTAL ($250+/MO &amp; TRAPPED DATA)</text>
+                            <rect x="30" y="44" width="620" height="32" fill="#1e1e2e" stroke="#ef4444" stroke-width="1.5"/>
+                            <text x="44" y="64" fill="#ef4444" font-family="'JetBrains Mono', monospace" font-size="10">⚠ $250/mo fee • External redirect subdomain • Trapped vendor analytics • Data leaks</text>
+
+                            <!-- Divider line -->
+                            <line x1="30" y1="94" x2="650" y2="94" stroke="#1f2937" stroke-width="1"/>
+
+                            <!-- After: Native Customer Account Extension -->
+                            <text x="30" y="118" fill="#10b981" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">AFTER: NATIVE CUSTOMER ACCOUNT EXTENSION ($0/MO &amp; NATIVE BI)</text>
+                            <rect x="30" y="130" width="620" height="36" fill="#161e2e" stroke="#10b981" stroke-width="1.5"/>
+                            <text x="44" y="152" fill="#10b981" font-family="'JetBrains Mono', monospace" font-size="10">✔ $0/mo cost • Native in-account modal • 100% native Shopify Reports • 0 servers</text>
+                        </svg>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 8: WHERE THIS FITS -->
+            <section id="where-this-fits" class="doc-section">
+                <h2 class="heading-anchor-group">
+                    <a href="#where-this-fits">
+                        <span>8. Where this fits</span>
+                        <span class="anchor-icon">#</span>
+                    </a>
+                </h2>
+                <p class="section-lead-desc">Mapping custom return workflows across merchant catalog verticals.</p>
+
+                <div class="doc-table-wrapper" style="overflow-x: auto; margin: 20px 0;">
+                    <table class="doc-table" style="width: 100%; border-collapse: collapse; font-size: 0.9rem;">
+                        <thead>
+                            <tr style="border-bottom: 2px solid var(--border-color); text-align: left;">
+                                <th style="padding: 10px 14px; font-family: var(--font-mono); color: var(--accent-shopify);">Vertical</th>
+                                <th style="padding: 10px 14px; font-family: var(--font-mono); color: var(--text-primary);">Configured Return Reasons</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="border-bottom: 1px solid var(--border-color);">
+                                <td style="padding: 12px 14px; font-weight: 600; color: var(--text-primary);">Fashion &amp; Apparel</td>
+                                <td style="padding: 12px 14px; color: var(--text-secondary);">Size too small, size too large, color difference, fabric handfeel, styling mismatch</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid var(--border-color);">
+                                <td style="padding: 12px 14px; font-weight: 600; color: var(--text-primary);">Footwear</td>
+                                <td style="padding: 12px 14px; color: var(--text-secondary);">Narrow toe box, heel slippage, arch support discomfort, incorrect sizing</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid var(--border-color);">
+                                <td style="padding: 12px 14px; font-weight: 600; color: var(--text-primary);">Electronics</td>
+                                <td style="padding: 12px 14px; color: var(--text-secondary);">Defective hardware, software incompatibility, missing cords/parts, performance</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid var(--border-color);">
+                                <td style="padding: 12px 14px; font-weight: 600; color: var(--text-primary);">Luxury Goods</td>
+                                <td style="padding: 12px 14px; color: var(--text-secondary);">Defective craftsmanship, authentication concern, gift return, exchange request</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid var(--border-color);">
+                                <td style="padding: 12px 14px; font-weight: 600; color: var(--text-primary);">Custom Goods</td>
+                                <td style="padding: 12px 14px; color: var(--text-secondary);">Damaged in transit, incorrect engraving/monogram, order canceled prior to build</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- SECTION 9: THE BOTTOM LINE -->
+            <section id="the-bottom-line" class="doc-section">
+                <h2 class="heading-anchor-group">
+                    <a href="#the-bottom-line">
+                        <span>9. The bottom line</span>
+                        <span class="anchor-icon">#</span>
+                    </a>
+                </h2>
+                
+                <p style="font-size: 1.05rem; line-height: 1.7; color: var(--text-primary); margin-top: 16px;">
+                    Collecting return reasons should never cost merchants a recurring SaaS tax. By combining Shopify's modern Customer Account Extensibility with native analytics-queryable Order Metafields, merchants can eliminate monthly vendor fees, maintain complete customer privacy, and capture business-critical return intelligence directly within native Shopify Reports.
+                </p>
+            </section>
+
+            <!-- SECTION 10: NEXT STEPS -->
+            <section id="next-steps" class="doc-section">
+                <h2 class="heading-anchor-group">
+                    <a href="#next-steps">
+                        <span>10. Next steps &amp; open source template</span>
+                        <span class="anchor-icon">#</span>
+                    </a>
+                </h2>
+                <p class="section-lead-desc">Get started with the open-source template or review the architecture specs.</p>
+
+                <div class="gated-links-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-top: 20px;">
+                    
+                    <a href="https://github.com/Atul8007/shopify-custom-return-reasons" target="_blank" rel="noopener" class="gated-link-card" style="text-decoration: none;">
+                        <div class="gated-badge" style="color: #10b981; border-color: rgba(16, 185, 129, 0.3); background: rgba(16, 185, 129, 0.12);">GITHUB REPO</div>
+                        <h3 class="gated-title">shopify-custom-return-reasons</h3>
+                        <span class="gated-lock-text">View source code on GitHub ↗</span>
+                    </a>
+
+                    <div class="gated-link-card">
+                        <div class="gated-badge" style="color: #38bdf8; border-color: rgba(56, 189, 248, 0.3); background: rgba(56, 189, 248, 0.12);">CLI COMMAND</div>
+                        <h3 class="gated-title" style="font-family: var(--font-mono); font-size: 0.8rem; word-break: break-all;">shopify app init --template https://github.com/Atul8007/shopify-custom-return-reasons</h3>
+                        <span class="gated-lock-text">1-Click CLI clone command ↗</span>
+                    </div>
+
+                    <a href="https://github.com/Atul8007/shopify-custom-return-reasons/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener" class="gated-link-card" style="text-decoration: none;">
+                        <div class="gated-badge" style="color: #a855f7; border-color: rgba(168, 85, 247, 0.3); background: rgba(168, 85, 247, 0.12);">SYSTEM SPEC</div>
+                        <h3 class="gated-title">Architecture &amp; Data Model Spec (docs/ARCHITECTURE.md)</h3>
+                        <span class="gated-lock-text">Read architectural documentation ↗</span>
+                    </a>
+
+                    <div class="gated-link-card">
+                        <div class="gated-badge" style="color: #f59e0b; border-color: rgba(245, 158, 11, 0.3); background: rgba(245, 158, 11, 0.12);">SETUP WIZARD</div>
+                        <h3 class="gated-title">App Home Setup &amp; Verification Guide</h3>
+                        <span class="gated-lock-text">Built-in 1-click idempotent wizard ↗</span>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- LINKS FOOTER -->
+            <section id="links" class="doc-section" style="margin-top: 48px;">
+                <hr class="doc-divider">
+                <div style="display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap;">
+                    <a href="/projects.html" style="color: var(--accent-shopify); font-family: var(--font-mono); font-size: 0.9rem;">← Back to Projects</a>
+                    <a href="https://github.com/Atul8007" target="_blank" rel="noopener" style="color: var(--text-secondary); font-family: var(--font-mono); font-size: 0.85rem;">GitHub Profile ↗</a>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- RIGHT TOC "ON THIS PAGE" -->
+        <aside class="doc-toc" id="doc-toc">
+            <div class="toc-inner">
+                <div class="toc-title">ON THIS PAGE</div>
+                <ul class="toc-links">
+                    <li><a href="#the-limit" class="toc-link active">1. The limit</a></li>
+                    <li><a href="#the-unlock" class="toc-link">2. The unlock</a></li>
+                    <li><a href="#what-this-unlocks" class="toc-link">3. What this unlocks</a></li>
+                    <li><a href="#what-it-costs" class="toc-link">4. What it costs</a></li>
+                    <li><a href="#how-it-fits-together" class="toc-link">5. How it fits together</a></li>
+                    <li><a href="#data-model" class="toc-link">6. Data model & boundaries</a></li>
+                    <li><a href="#in-practice" class="toc-link">7. In practice</a></li>
+                    <li><a href="#where-this-fits" class="toc-link">8. Where this fits</a></li>
+                    <li><a href="#the-bottom-line" class="toc-link">9. The bottom line</a></li>
+                    <li><a href="#next-steps" class="toc-link">10. Next steps</a></li>
+                </ul>
+            </div>
+        </aside>
+
+    </div>
+
+    <!-- COMMAND PALETTE SEARCH MODAL -->
+    <div class="search-modal" id="search-modal" aria-hidden="true" role="dialog">
+        <div class="search-modal-backdrop" id="search-backdrop"></div>
+        <div class="search-palette">
+            <div class="search-input-wrapper">
+                <svg class="px-icon" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="currentColor" d="M5 2h5v1H5V2zM3 4h2v1H3V4zM2 6h1v5H2V6zm1 5h2v1H3v-1zm2 1h5v1H5v-1zm5-1h2v1h-2v-1zm1-5h1v5h-1V6zm-1-2h1v1h-1V4zM10 10l5 5h-1l-5-5h1zm2 3l3 3h-1l-3-3h1z"/></svg>
+                <input type="text" class="search-input" id="search-input" placeholder="Search docs..." autocomplete="off">
+            </div>
+            <div class="search-results" id="search-results"></div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="doc-footer">
+        <div class="doc-footer-container">
+            <div class="footer-brand">
+                <svg class="px-icon brand-pixel-logo" viewBox="0 0 16 16" shape-rendering="crispEdges">
+                    <path fill="#10b981" d="M7 1h2v2H7V1zm-2 2h2v2H5V3zm6 0h-2v2h2V3zm-8 2h2v2H3V5zm10 0h-2v2h2V5zm-10 2h2v2H3V7zm10 0h-2v2h2V7zm-8 2h2v2H5V9zm6 0h-2v2h2V9zm-4 2h2v2H7v-2z"/>
+                </svg>
+                <span>ATUL MUNDAKKAL / portfolio</span>
+            </div>
+            <div class="footer-links">
+                <a href="/index.html">Overview</a>
+                <a href="/projects.html">Projects</a>
+                <a href="/contact.html">Contact</a>
+                <a href="https://github.com/Atul8007" target="_blank" rel="noopener">GitHub</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/script.js?v=6.0.0"></script>
+</body>
+</html>

@@ -132,6 +132,7 @@ document.addEventListener('DOMContentLoaded', () => {
         { title: "Unlimited Product Variants on Shopify", sub: "Native metafields. Native metaobjects. No apps.", tag: "CASE STUDY", url: "/case-studies/unlimited-variants.html" },
         { title: "Multi-Dropdown Search Filtering on Shopify", sub: "Every metafield value. Every dropdown. Searchable. No apps.", tag: "CASE STUDY", url: "/case-studies/multi-dropdown-filtering.html" },
         { title: "Custom Product Option Values on Shopify", sub: "Metafield-driven swatches. Metaobject entries. No variant limits.", tag: "CASE STUDY", url: "/case-studies/option-values.html" },
+        { title: "Custom Return Reasons on Shopify", sub: "Customer Account UI Extension. Dual-layer Order Metafields. Native Analytics.", tag: "CASE STUDY", url: "/case-studies/custom-return-reasons.html" },
         { title: "Projects Directory", sub: "Featured developer tools & Shopify case studies", tag: "PROJECTS", url: "/projects.html" },
         { title: "FigClaw", sub: "Design-to-code workflow for turning structured design instructions into usable interfaces", tag: "PROJECT", url: "/projects/figclaw.html" },
         { title: "Profile Switcher", sub: "Shopify developer tooling for managing and switching CLI development contexts", tag: "PROJECT", url: "/projects/profile-switcher.html" },
