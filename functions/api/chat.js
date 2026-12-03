@@ -1,3 +1,5 @@
+import { logEvent } from "./track.js";
+
 const MD_CONTENT = `
 # Atul Mundakkal — Senior Shopify Developer & Platform Architect Portfolio
 
@@ -56,6 +58,18 @@ Atul Mundakkal is a Senior Shopify Developer and Ecommerce Platform Architect sp
 - **Details**: Built from scratch with custom Liquid sections, Tailwind CSS, Alpine.js, and Storefront API integrations for high-volume merchants.
 - **Link**: /projects/wacspace.html
 
+## Shopify Case Studies
+- **Unlimited Variants** (/case-studies/unlimited-variants.html): Scaling past the 100-variant limit using native metafields and metaobjects without apps.
+- **Multi-Dropdown Search Filtering** (/case-studies/multi-dropdown-filtering.html): Metafield-driven searchable dropdown filtering without third-party apps.
+- **Option Values via Metaobjects** (/case-studies/option-values.html): 4+ option names and unlimited values via metafields and metaobjects.
+- **Custom Return Reasons** (/case-studies/custom-return-reasons.html): Serverless Customer Account UI Extension with dual-layer Order Metafields and native Shopify Analytics.
+- **Multi-Currency Checkout on Shopify (India)** (/case-studies/multi-currency-checkout.html): Custom Shopify app using Razorpay APIs to handle foreign-currency payments independently of Shopify checkout's INR fallback, with separate Admin order creation, reconciliation, refunds, and status sync.
+
+## Work Experience
+- **Software Developer, Webandcrafts** (12/2024 – Present, Thrissur, India): Built complex Shopify solutions with advanced variant logic using Liquid, Metafield & Metaobject; custom Shopify apps using React-Router (Remix), Prisma ORM, and PostgreSQL; AI-assisted workflows (Claude Code, Codex).
+- **Shopify Developer, RDP Workstation** (05/2024 – 10/2024, Hyderabad, India): Converted Figma designs to responsive Liquid code with high performance and cross-device compatibility.
+- **Web Designer, Ekatra Infotech** (01/2023 – 05/2024, Kochi, India): Shopify & WordPress e-commerce sites, email automation, Meta Ads/pixel setup, Google My Business.
+
 ## Contact & Hire Information
 - **Role**: Open for Senior Shopify Developer, Shopify Plus Architect, and Custom Extension Engineering roles.
 - **Email**: atulmundakkal@icloud.com
@@ -96,6 +110,18 @@ export async function onRequest(context) {
       return new Response(
         JSON.stringify({ error: "Message is required" }),
         { status: 400, headers: jsonHeaders }
+      );
+    }
+
+    if (typeof context.waitUntil === "function") {
+      context.waitUntil(
+        logEvent(context.env, request, {
+          event_type: "assistant_question",
+          path: typeof body.path === "string" ? body.path : "/",
+          query: message,
+          visitor_id: typeof body.visitor_id === "string" ? body.visitor_id : "",
+          meta: "source:api_chat"
+        })
       );
     }
 

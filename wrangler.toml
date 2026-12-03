@@ -1,0 +1,8 @@
+name = "atul-ai"
+compatibility_date = "2025-11-01"
+pages_build_output_dir = "."
+
+[[d1_databases]]
+binding = "DB"
+database_name = "atul-portfolio-analytics"
+database_id = "308012c8-d400-442a-b2f6-e2529f6318d9"

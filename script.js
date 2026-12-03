@@ -5,6 +5,71 @@
 
 document.addEventListener('DOMContentLoaded', () => {
 
+    // --- 0. First-Party Edge Analytics (Cloudflare D1 via /api/track) ---
+    function getVisitorId() {
+        try {
+            let vid = localStorage.getItem('atul-vid');
+            if (!vid) {
+                vid = (crypto && crypto.randomUUID)
+                    ? crypto.randomUUID().replace(/-/g, '').slice(0, 16)
+                    : Math.random().toString(36).slice(2, 14);
+                localStorage.setItem('atul-vid', vid);
+            }
+            return vid;
+        } catch (e) {
+            return '';
+        }
+    }
+
+    function getUtmParams() {
+        try {
+            const params = new URLSearchParams(window.location.search);
+            return {
+                utm_source: params.get('utm_source') || '',
+                utm_medium: params.get('utm_medium') || '',
+                utm_campaign: params.get('utm_campaign') || ''
+            };
+        } catch (e) {
+            return { utm_source: '', utm_medium: '', utm_campaign: '' };
+        }
+    }
+
+    function trackEvent(eventType, extra = {}) {
+        if (window.location.protocol === 'file:') return;
+        const payload = JSON.stringify({
+            event_type: eventType,
+            path: window.location.pathname || '/',
+            referrer: document.referrer || '',
+            visitor_id: getVisitorId(),
+            ...getUtmParams(),
+            ...extra
+        });
+
+        try {
+            if (navigator.sendBeacon) {
+                const blob = new Blob([payload], { type: 'text/plain;charset=UTF-8' });
+                if (navigator.sendBeacon('/api/track', blob)) return;
+            }
+            fetch('/api/track', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: payload,
+                keepalive: true
+            }).catch(() => {});
+        } catch (e) {
+            // Non-blocking analytics
+        }
+    }
+
+    trackEvent('pageview');
+
+    document.addEventListener('click', (e) => {
+        const link = e.target.closest('a[href^="mailto:"], a[href*="github.com"], a[href*="linkedin.com"]');
+        if (link) {
+            trackEvent('outbound_click', { meta: link.getAttribute('href') || '' });
+        }
+    });
+
     // --- 1. Theme Toggle System (Default to Dark Retro Theme) ---
     const themeBtn = document.getElementById('theme-toggle-btn');
     const themeIcon = document.getElementById('theme-icon');
@@ -372,11 +437,18 @@ document.addEventListener('DOMContentLoaded', () => {
         itemEls.forEach(el => {
             el.addEventListener('click', () => {
                 const targetUrl = el.getAttribute('data-url');
+                trackEvent('search_select', {
+                    query: (searchInput?.value || '').trim(),
+                    meta: targetUrl || ''
+                });
                 closeSearch();
                 window.location.href = targetUrl;
             });
         });
     }
+
+    let searchTrackTimer = null;
+    let lastTrackedSearch = '';
 
     if (searchTriggerBtn) searchTriggerBtn.addEventListener('click', openSearch);
     if (searchBackdrop) searchBackdrop.addEventListener('click', closeSearch);
@@ -394,7 +466,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (searchInput) {
         searchInput.addEventListener('input', (e) => {
-            renderSearchResults(e.target.value);
+            const val = e.target.value;
+            renderSearchResults(val);
+
+            clearTimeout(searchTrackTimer);
+            const cleaned = val.trim();
+            if (cleaned.length >= 2 && cleaned !== lastTrackedSearch) {
+                searchTrackTimer = setTimeout(() => {
+                    lastTrackedSearch = cleaned;
+                    const matchCount = searchResults ? searchResults.querySelectorAll('.search-item').length : 0;
+                    trackEvent('doc_search', {
+                        query: cleaned,
+                        meta: `results:${matchCount}`
+                    });
+                }, 650);
+            }
         });
 
         searchInput.addEventListener('keydown', (e) => {
@@ -418,6 +504,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 const activeItem = items[selectedSearchIndex];
                 if (activeItem) {
                     const targetUrl = activeItem.getAttribute('data-url');
+                    trackEvent('search_select', {
+                        query: (searchInput.value || '').trim(),
+                        meta: targetUrl || ''
+                    });
                     closeSearch();
                     window.location.href = targetUrl;
                 }
@@ -470,6 +560,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!miniTermBody) return;
         const clean = cmd.trim().toLowerCase();
         if (!clean) return;
+
+        trackEvent('terminal_cmd', { query: clean });
 
         if (clean === 'clear') {
             miniTermBody.innerHTML = '<div class="t-line">Terminal cleared. Type <span class="t-hl">help</span> for commands.</div>';
@@ -648,12 +740,16 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     async function fetchAIResponse(userText) {
-        // 1. Try Cloudflare Pages Function endpoint /api/chat
+        // 1. Try Cloudflare Pages Function endpoint /api/chat (logs question to D1 server-side)
         try {
             const res = await fetch('/api/chat', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ message: userText })
+                body: JSON.stringify({
+                    message: userText,
+                    path: window.location.pathname || '/',
+                    visitor_id: getVisitorId()
+                })
             });
             if (res.ok) {
                 const data = await res.json();
@@ -664,6 +760,8 @@ document.addEventListener('DOMContentLoaded', () => {
         } catch (e) {
             console.warn('Worker endpoint unavailable, attempting direct Groq API...', e);
         }
+
+        trackEvent('assistant_question', { query: userText, meta: 'source:fallback' });
 
         // 2. Direct client-side Groq API fallback using model llama-3.1-8b-instant
         try {
