@@ -118,8 +118,186 @@ document.addEventListener('DOMContentLoaded', () => {
         singlePageSections.forEach(sec => topNavObserver.observe(sec));
     }
 
+    // --- 4b. Infinity Case Studies Card Slider (Continuous 60FPS Autoscroll) ---
+    function initInfinitySlider() {
+        const sliderViewport = document.getElementById('infinity-slider-viewport');
+        const sliderTrack = document.getElementById('infinity-slider-track');
+        const prevBtn = document.getElementById('slider-prev-btn');
+        const nextBtn = document.getElementById('slider-next-btn');
 
-    // --- 5. Command Palette Search & Assistant Engine (⌘K or /) ---
+        if (!sliderViewport || !sliderTrack) return;
+
+        // Collect original cards
+        const originalCards = Array.from(sliderTrack.querySelectorAll('.shopify-card:not([aria-hidden="true"])'));
+        if (originalCards.length === 0) return;
+
+        // Reset track to only contain original cards
+        sliderTrack.innerHTML = '';
+        originalCards.forEach(card => sliderTrack.appendChild(card));
+
+        // Clone set for seamless infinite loop
+        originalCards.forEach(card => {
+            const clone = card.cloneNode(true);
+            clone.setAttribute('aria-hidden', 'true');
+            clone.querySelectorAll('a').forEach(a => a.setAttribute('tabindex', '-1'));
+            sliderTrack.appendChild(clone);
+        });
+
+        let currentX = 0;
+        let isHovered = false;
+        let isDragging = false;
+        let isNudging = false;
+        let startX = 0;
+        let dragDistance = 0;
+        let hasMoved = false;
+        const speed = 0.85; // smooth autoscroll speed (~50px/sec)
+
+        function getHalfWidth() {
+            return sliderTrack.scrollWidth / 2;
+        }
+
+        function getCardStep() {
+            const first = sliderTrack.querySelector('.shopify-card');
+            return first ? (first.offsetWidth + 24) : 404;
+        }
+
+        // 60FPS Continuous Animation Loop
+        function animate() {
+            if (!isHovered && !isDragging && !isNudging) {
+                currentX -= speed;
+                const halfWidth = getHalfWidth();
+                if (halfWidth > 0 && Math.abs(currentX) >= halfWidth) {
+                    currentX += halfWidth;
+                }
+                sliderTrack.style.transform = `translateX(${currentX}px)`;
+            }
+            requestAnimationFrame(animate);
+        }
+
+        // Smooth Nudge for Arrow Buttons
+        function nudge(direction) {
+            if (isNudging) return;
+            isNudging = true;
+            const step = getCardStep();
+            const halfWidth = getHalfWidth();
+            const startPos = currentX;
+            const targetPos = currentX + (direction * step);
+
+            const duration = 380; // ms
+            const startTime = performance.now();
+
+            function stepAnimation(now) {
+                const elapsed = now - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                // Ease out cubic
+                const ease = 1 - Math.pow(1 - progress, 3);
+                currentX = startPos + (targetPos - startPos) * ease;
+
+                if (halfWidth > 0) {
+                    if (currentX > 0) currentX -= halfWidth;
+                    if (currentX < -halfWidth) currentX += halfWidth;
+                }
+
+                sliderTrack.style.transform = `translateX(${currentX}px)`;
+
+                if (progress < 1) {
+                    requestAnimationFrame(stepAnimation);
+                } else {
+                    isNudging = false;
+                }
+            }
+            requestAnimationFrame(stepAnimation);
+        }
+
+        if (nextBtn) {
+            nextBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                nudge(-1);
+            });
+            nextBtn.addEventListener('mouseenter', () => { isHovered = true; });
+            nextBtn.addEventListener('mouseleave', () => { isHovered = false; });
+        }
+
+        if (prevBtn) {
+            prevBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                nudge(1);
+            });
+            prevBtn.addEventListener('mouseenter', () => { isHovered = true; });
+            prevBtn.addEventListener('mouseleave', () => { isHovered = false; });
+        }
+
+        // Pause ONLY when hovering directly over the cards
+        sliderTrack.addEventListener('mouseenter', () => { isHovered = true; });
+        sliderTrack.addEventListener('mouseleave', () => { isHovered = false; });
+
+        // Pointer Drag & Touch Swipe
+        function onPointerDown(clientX) {
+            if (isNudging) return;
+            isDragging = true;
+            hasMoved = false;
+            startX = clientX;
+            dragDistance = 0;
+            sliderViewport.classList.add('is-dragging');
+        }
+
+        function onPointerMove(clientX) {
+            if (!isDragging) return;
+            const diff = clientX - startX;
+            startX = clientX;
+            currentX += diff;
+            dragDistance += Math.abs(diff);
+            if (dragDistance > 6) {
+                hasMoved = true;
+            }
+
+            const halfWidth = getHalfWidth();
+            if (halfWidth > 0) {
+                if (currentX > 0) currentX -= halfWidth;
+                if (currentX < -halfWidth) currentX += halfWidth;
+            }
+
+            sliderTrack.style.transform = `translateX(${currentX}px)`;
+        }
+
+        function onPointerUp() {
+            if (!isDragging) return;
+            isDragging = false;
+            sliderViewport.classList.remove('is-dragging');
+        }
+
+        sliderViewport.addEventListener('mousedown', (e) => {
+            if (e.button !== 0) return;
+            onPointerDown(e.clientX);
+        });
+        window.addEventListener('mousemove', (e) => onPointerMove(e.clientX));
+        window.addEventListener('mouseup', onPointerUp);
+
+        sliderViewport.addEventListener('touchstart', (e) => {
+            if (e.touches.length === 1) onPointerDown(e.touches[0].clientX);
+        }, { passive: true });
+        sliderViewport.addEventListener('touchmove', (e) => {
+            if (e.touches.length === 1) onPointerMove(e.touches[0].clientX);
+        }, { passive: true });
+        sliderViewport.addEventListener('touchend', onPointerUp);
+        sliderViewport.addEventListener('touchcancel', onPointerUp);
+
+        // Prevent accidental link clicks during drag
+        sliderTrack.addEventListener('click', (e) => {
+            if (hasMoved) {
+                e.preventDefault();
+                e.stopPropagation();
+                hasMoved = false;
+            }
+        }, true);
+
+        // Start continuous autoscroll loop
+        requestAnimationFrame(animate);
+    }
+
+    initInfinitySlider();
     const searchModal = document.getElementById('search-modal');
     const searchTriggerBtn = document.getElementById('search-trigger-btn');
     const askAssistantBtn = document.getElementById('ask-assistant-btn');
@@ -133,6 +311,7 @@ document.addEventListener('DOMContentLoaded', () => {
         { title: "Multi-Dropdown Search Filtering on Shopify", sub: "Every metafield value. Every dropdown. Searchable. No apps.", tag: "CASE STUDY", url: "/case-studies/multi-dropdown-filtering.html" },
         { title: "Custom Product Option Values on Shopify", sub: "Metafield-driven swatches. Metaobject entries. No variant limits.", tag: "CASE STUDY", url: "/case-studies/option-values.html" },
         { title: "Custom Return Reasons on Shopify", sub: "Customer Account UI Extension. Dual-layer Order Metafields. Native Analytics.", tag: "CASE STUDY", url: "/case-studies/custom-return-reasons.html" },
+        { title: "Multi-Currency Checkout on Shopify (India)", sub: "Custom Shopify App. Independent Razorpay API multi-currency payment flow & order sync.", tag: "CASE STUDY", url: "/case-studies/multi-currency-checkout.html" },
         { title: "Projects Directory", sub: "Featured developer tools & Shopify case studies", tag: "PROJECTS", url: "/projects.html" },
         { title: "FigClaw", sub: "Design-to-code workflow for turning structured design instructions into usable interfaces", tag: "PROJECT", url: "/projects/figclaw.html" },
         { title: "Profile Switcher", sub: "Shopify developer tooling for managing and switching CLI development contexts", tag: "PROJECT", url: "/projects/profile-switcher.html" },

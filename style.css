@@ -614,6 +614,124 @@ pre, code { font-family: var(--font-mono); }
 }
 
 /* ==========================================================================
+   INFINITY CARD SLIDER (INTERACTIVE CAROUSEL)
+   ========================================================================== */
+.infinity-slider-wrapper {
+    position: relative;
+    width: 100%;
+    margin-top: 36px;
+    margin-bottom: 48px;
+}
+
+.infinity-slider-viewport {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding: 12px 4px 28px 4px;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.infinity-slider-viewport.is-dragging {
+    cursor: grabbing;
+}
+
+.infinity-slider-track {
+    display: flex;
+    gap: 24px;
+    width: max-content;
+    will-change: transform;
+    touch-action: pan-y;
+}
+
+.infinity-slider-track .shopify-card {
+    flex: 0 0 380px;
+    width: 380px;
+    min-height: 430px;
+    margin: 0;
+    border-radius: var(--radius-lg);
+    background: var(--card-apps-bg);
+    border: 1px solid var(--border-color);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.infinity-slider-track .shopify-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+    z-index: 2;
+}
+
+/* Floating Navigation Arrows */
+.slider-arrow-btn {
+    position: absolute;
+    top: calc(50% - 12px);
+    transform: translateY(-50%);
+    z-index: 10;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(11, 15, 25, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 1;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.6);
+}
+
+.slider-arrow-btn:hover {
+    background: var(--bg-surface-alt);
+    border-color: var(--accent-shopify);
+    color: var(--accent-shopify);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.slider-arrow-btn:active {
+    transform: translateY(-50%) scale(0.95);
+}
+
+.slider-arrow-prev {
+    left: -18px;
+}
+
+.slider-arrow-next {
+    right: -18px;
+}
+
+@media (max-width: 1024px) {
+    .slider-arrow-prev {
+        left: 4px;
+    }
+    .slider-arrow-next {
+        right: 4px;
+    }
+}
+
+@media (max-width: 768px) {
+    .infinity-slider-track .shopify-card {
+        flex: 0 0 310px;
+        width: 310px;
+        min-height: 400px;
+    }
+    .slider-arrow-btn {
+        width: 38px;
+        height: 38px;
+        font-size: 1.2rem;
+    }
+}
+
+
+/* ==========================================================================
    SHOPIFY DEV DOCS 3-COLUMN CARD GRID
    ========================================================================== */
 .shopify-cards-grid {
@@ -3080,6 +3198,8 @@ pre, code { font-family: var(--font-mono); }
     align-items: center;
     gap: 4px;
 }
+
+
 
 
 

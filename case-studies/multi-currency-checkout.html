@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Currency Checkout via Custom Razorpay Flow — Case Study — Atul Mundakkal</title>
+    <meta name="description" content="Case study: Overcoming Shopify checkout's multi-currency limitation for Indian stores using a custom Shopify application and Razorpay APIs.">
+    <link rel="canonical" href="https://atul-ai.pages.dev/case-studies/multi-currency-checkout.html">
+
+    <!-- Google Fonts: Geist & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/style.css?v=6.0.0">
+</head>
+<body>
+
+    <!-- COMPACT DEVELOPER HEADER (Shopify Dev Docs Style) -->
+    <header class="doc-header" id="doc-header">
+        <div class="doc-header-container">
+            
+            <div class="header-left">
+                <button class="sidebar-toggle-btn" id="sidebar-toggle-btn" aria-label="Toggle Navigation">
+                    <svg class="px-icon" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="currentColor" d="M2 2h12v12H2V2zm2 2v8h3V4H4zm4 0v8h4V4H8z"/></svg>
+                </button>
+
+                <a href="/index.html" class="doc-brand">
+                    <svg class="px-icon brand-pixel-logo" viewBox="0 0 16 16" shape-rendering="crispEdges">
+                        <path fill="#10b981" d="M7 1h2v2H7V1zm-2 2h2v2H5V3zm6 0h-2v2h2V3zm-8 2h2v2H3V5zm10 0h-2v2h2V5zm-10 2h2v2H3V7zm10 0h-2v2h2V7zm-8 2h2v2H5V9zm6 0h-2v2h2V9zm-4 2h2v2H7v-2z"/>
+                    </svg>
+                    <span class="brand-text">ATUL MUNDAKKAL</span>
+                    <span class="brand-badge">portfolio</span>
+                </a>
+            </div>
+
+            <nav class="doc-top-nav">
+                <a href="/index.html" class="top-nav-link">Overview</a>
+                <a href="/projects.html" class="top-nav-link active">Projects</a>
+                <a href="/about.html" class="top-nav-link">About</a>
+                <a href="/experience.html" class="top-nav-link">Experience</a>
+                <a href="/contact.html" class="top-nav-link">Contact</a>
+            </nav>
+
+            <div class="header-right">
+                <button class="ask-assistant-btn" id="ask-assistant-btn" aria-label="Ask Assistant">
+                    <span style="font-size:0.9rem;">✦</span>
+                    <span>Ask assistant</span>
+                    <kbd style="font-family:var(--font-mono); font-size:0.68rem; opacity:0.7;">/</kbd>
+                </button>
+
+                <button class="search-trigger-btn" id="search-trigger-btn" aria-label="Search Documentation">
+                    <svg class="px-icon" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="currentColor" d="M5 2h5v1H5V2zM3 4h2v1H3V4zM2 6h1v5H2V6zm1 5h2v1H3v-1zm2 1h5v1H5v-1zm5-1h2v1h-2v-1zm1-5h1v5h-1V6zm-1-2h1v1h-1V4zM10 10l5 5h-1l-5-5h1zm2 3l3 3h-1l-3-3h1z"/></svg>
+                </button>
+
+                <button class="theme-toggle-btn" id="theme-toggle-btn" aria-label="Toggle Theme">
+                    <span class="theme-icon" id="theme-icon">
+                        <svg class="px-icon" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#f59e0b" d="M6 2h4v1H6V2zM4 4h2v1H4V4zm8 0h-2v1h2V4zM3 6h1v4H3V6zm10 0h-1v4h1V6zM4 10h2v1H4v-1zm8 0h-2v1h2v-1zM6 12h4v1H6v-1z"/></svg>
+                    </span>
+                </button>
+
+                <a href="https://github.com/Atul8007" target="_blank" rel="noopener" class="icon-link" aria-label="GitHub Profile">
+                    <svg class="px-icon" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="currentColor" d="M5 1h6v2H5V1zM3 3h2v2H3V3zm10 0h-2v2h2V3zM2 5h1v5H2V5zm12 0h-1v5h1V5zM3 10h2v2H3v-2zm10 0h-2v2h2v-2zM5 12h2v3H5v-3zm4 0h2v3H9v-3z"/></svg>
+                </a>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- 3-COLUMN DOCUMENTATION LAYOUT -->
+    <div class="doc-layout">
+
+        <!-- LEFT SIDEBAR -->
+        <aside class="doc-sidebar" id="doc-sidebar">
+            <div class="sidebar-inner">
+                
+                <div class="sidebar-group">
+                    <div class="sidebar-title">CASE STUDY</div>
+                    <ul class="sidebar-links">
+                        <li>
+                            <a href="/index.html" class="sidebar-link">
+                                <svg class="px-icon s-px-icon" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="currentColor" d="M3 1h7l4 4v10H3V1zm2 3v1h4V4H5zm0 3v1h6V7H5zm0 3v1h6v-1H5zm0 3v1h4v-1H5z"/></svg>
+                                Overview
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-group">
+                    <div class="sidebar-title">NAVIGATION</div>
+                    <ul class="sidebar-links">
+                        <li><a href="#the-limit" class="sidebar-link indent">1. The limit</a></li>
+                        <li><a href="#the-unlock" class="sidebar-link indent">2. The unlock</a></li>
+                        <li><a href="#what-this-unlocks" class="sidebar-link indent">3. What this unlocks</a></li>
+                        <li><a href="#what-it-costs" class="sidebar-link indent">4. What it costs</a></li>
+                        <li><a href="#how-it-fits-together" class="sidebar-link indent">5. How it fits together</a></li>
+                        <li><a href="#technical-clarification" class="sidebar-link indent">6. Technical clarification</a></li>
+                        <li><a href="#in-practice" class="sidebar-link indent">7. In practice</a></li>
+                        <li><a href="#where-this-fits" class="sidebar-link indent">8. Where this fits</a></li>
+                        <li><a href="#the-bottom-line" class="sidebar-link indent">9. The bottom line</a></li>
+                        <li><a href="#next-steps" class="sidebar-link indent">10. Next steps</a></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-group">
+                    <div class="sidebar-title">CASE STUDIES</div>
+                    <ul class="sidebar-links">
+                        <li>
+                            <a href="/case-studies/multi-currency-checkout.html" class="sidebar-link active indent">
+                                <svg class="px-icon s-px-icon" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#f59e0b" d="M2 3h12v10H2V3zm2 2v6h8V5H4zm2 2h4v2H6V7z"/></svg>
+                                Multi-Currency Checkout
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/case-studies/custom-return-reasons.html" class="sidebar-link indent">
+                                <svg class="px-icon s-px-icon" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#10b981" d="M2 3h12v2H2V3zm0 4h8v2H2V7zm0 4h10v2H2v-2z"/></svg>
+                                Custom Return Reasons
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/case-studies/unlimited-variants.html" class="sidebar-link indent">
+                                <svg class="px-icon s-px-icon" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#10b981" d="M3 2h4v4H3V2zm6 0h4v4H9V2zM3 6h4v4H3V6zm6 0h4v4H9V6zm-3 4h4v4H6v-4z"/></svg>
+                                Unlimited Variants
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/case-studies/multi-dropdown-filtering.html" class="sidebar-link indent">
+                                <svg class="px-icon s-px-icon" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#38bdf8" d="M2 3h12v2H2V3zm2 4h8v2H4V7zm2 4h4v2H6v-2z"/></svg>
+                                Multi-Dropdown Search
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/case-studies/option-values.html" class="sidebar-link indent">
+                                <svg class="px-icon s-px-icon" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#a855f7" d="M2 2h5v5H2V2zm7 0h5v5H9V2zM2 9h5v5H2V9zm7 0h5v5H9V9z"/></svg>
+                                Option Values via Metaobjects
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </aside>
+
+        <!-- MAIN DOCUMENTATION CONTENT -->
+        <main class="doc-main">
+            
+            <nav class="doc-breadcrumb" aria-label="Breadcrumb">
+                <ol>
+                    <li><a href="/index.html">Docs</a></li>
+                    <li><a href="/projects.html">Case Studies</a></li>
+                    <li aria-current="page">Multi-Currency Checkout via Custom Razorpay Flow</li>
+                </ol>
+            </nav>
+
+            <header class="doc-page-header">
+                <div class="doc-tag" style="background: rgba(245, 158, 11, 0.12); color: #f59e0b; border-color: rgba(245, 158, 11, 0.3);">SHOPIFY CHECKOUT &amp; PAYMENTS CASE STUDY</div>
+                <h1 class="doc-title">Multi-Currency Checkout on Shopify (India)</h1>
+                <p class="doc-lead" style="font-weight: 600; color: var(--text-primary);">Foreign-currency acceptance for Indian Shopify stores. Custom Shopify App. Razorpay APIs. Built outside native checkout's gateway currency lock.</p>
+            </header>
+
+            <div class="project-links-row">
+                <span class="doc-badge-btn" style="background: var(--bg-surface); border-color: #f59e0b; color: #f59e0b;">
+                    ✦ Independent Razorpay API Flow
+                </span>
+                <span class="doc-badge-btn" style="background: var(--bg-surface); border-color: var(--accent-cyan); color: var(--accent-cyan);">
+                    ⚡ Supported Foreign Currencies
+                </span>
+            </div>
+
+            <hr class="doc-divider">
+
+            <!-- SECTION 1: THE LIMIT -->
+            <section id="the-limit" class="doc-section">
+                <h2 class="heading-anchor-group">
+                    <a href="#the-limit">
+                        <span>1. The limit</span>
+                        <span class="anchor-icon">#</span>
+                    </a>
+                </h2>
+                <p class="section-lead-desc">The currency wall exists at the Shopify checkout level itself — not just inside Razorpay Magic Checkout.</p>
+
+                <ul class="doc-list">
+                    <li><strong>Native Shopify checkout locks local-currency processing</strong> to Shopify Payments or Adyen (per Shopify's <em>Payments for international markets</em> documentation).</li>
+                    <li><strong>Third-party gateways trigger a currency fallback</strong>: with any other payment provider, Shopify converts the checkout total back to the store's default currency (INR for Indian stores).</li>
+                    <li><strong>Razorpay Magic Checkout inherits the same constraint</strong>: for this international payment flow, Magic Checkout follows the exact same Shopify checkout currency limitation.</li>
+                    <li><strong>Switching checkouts solves nothing</strong>: simply replacing Razorpay Magic Checkout with Shopify's standard native checkout still fails to accept payments in international currencies for the required flow.</li>
+                </ul>
+
+                <p>
+                    Indian merchants selling globally hit a structural dead end. Without Shopify Payments or Adyen available for their setup, swapping checkout wrappers or tweaking theme currency selectors only changes storefront display — the moment a buyer pays, Shopify forces the charge back to INR.
+                </p>
+            </section>
+
+            <!-- SECTION 2: THE UNLOCK -->
+            <section id="the-unlock" class="doc-section">
+                <h2 class="heading-anchor-group">
+                    <a href="#the-unlock">
+                        <span>2. The unlock</span>
+                        <span class="anchor-icon">#</span>
+                    </a>
+                </h2>
+                <p class="section-lead-desc">A custom Shopify application that runs the multi-currency payment flow independently through Razorpay's APIs.</p>
+
+                <ul class="doc-list">
+                    <li><strong>Decoupled from Shopify's checkout payment rail</strong>: Instead of routing international transactions through Shopify's native gateway currency restriction, the custom app orchestrates payment directly through Razorpay's APIs.</li>
+                    <li><strong>Foreign-currency payment requests</strong>: Payment orders are created in the target foreign currency supported by the merchant's Razorpay account configuration.</li>
+                    <li><strong>Merchant-controlled checkout flow</strong>: Line items, shipping, taxes, and buyer details are captured in a dedicated payment flow before dispatching the foreign-currency request to Razorpay.</li>
+                    <li><strong>End-to-end Admin synchronization</strong>: Once Razorpay verifies payment capture, the app programmatically creates and updates the corresponding order inside Shopify Admin.</li>
+                </ul>
+
+                <p class="summary-note" style="margin-top: 16px; font-weight: 600; color: #f59e0b;">
+                    Shopify's native checkout blocks arbitrary multi-currency gateways. The custom app moves the payment leg to Razorpay APIs and reconciles the order back into Shopify.
+                </p>
+
+                <!-- PIXELATED DIAGRAM 1: ARCHITECTURE COMPARISON -->
+                <div class="pixel-diagram-card">
+                    <div class="pixel-diagram-header">
+                        <span class="diagram-tag" style="background: rgba(245, 158, 11, 0.15); color: #f59e0b;">DIAGRAM 1</span>
+                        <span class="diagram-title">Checkout Architecture: Native Fallback vs. Custom Razorpay API Multi-Currency Flow</span>
+                    </div>
+                    <div class="pixel-diagram-body">
+                        <svg viewBox="0 0 680 230" width="100%" height="auto" shape-rendering="crispEdges">
+                            <pattern id="pixel-grid-currency" width="16" height="16" patternUnits="userSpaceOnUse">
+                                <path d="M 16 0 L 0 0 0 16" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+                            </pattern>
+                            <rect width="680" height="230" fill="#0b0f19"/>
+                            <rect width="680" height="230" fill="url(#pixel-grid-currency)"/>
+
+                            <!-- Layer 1: Storefront / Cart -->
+                            <rect x="20" y="20" width="176" height="190" fill="#111827" stroke="#38bdf8" stroke-width="2"/>
+                            <text x="32" y="42" fill="#38bdf8" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700">STOREFRONT &amp; CART</text>
+
+                            <rect x="32" y="56" width="152" height="26" fill="#1e293b"/>
+                            <text x="40" y="73" fill="#e5e7eb" font-family="'JetBrains Mono', monospace" font-size="9">Buyer Market: USD / EUR</text>
+
+                            <rect x="32" y="92" width="152" height="44" fill="#1e1e2e" stroke="#ef4444" stroke-width="1"/>
+                            <text x="40" y="110" fill="#ef4444" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="700">Native / Magic Path:</text>
+                            <text x="40" y="124" fill="#9ca3af" font-family="'JetBrains Mono', monospace" font-size="8">Forced fallback → INR</text>
+
+                            <rect x="32" y="148" width="152" height="46" fill="#161e2e" stroke="#f59e0b" stroke-width="1"/>
+                            <text x="40" y="166" fill="#f59e0b" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="700">Custom App Path:</text>
+                            <text x="40" y="180" fill="#10b981" font-family="'JetBrains Mono', monospace" font-size="8">Keeps foreign currency</text>
+
+                            <!-- Arrow 1 -->
+                            <path d="M204 115 h20 v-6 l12 12 l-12 12 v-6 h-20 z" fill="#f59e0b"/>
+
+                            <!-- Layer 2: Custom Shopify App -->
+                            <rect x="242" y="20" width="204" height="190" fill="#161e2e" stroke="#f59e0b" stroke-width="2"/>
+                            <text x="254" y="42" fill="#f59e0b" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700">CUSTOM SHOPIFY APP</text>
+
+                            <rect x="254" y="56" width="180" height="28" fill="#0f172a"/>
+                            <text x="262" y="70" fill="#e5e7eb" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="700">Razorpay Orders API</text>
+                            <text x="262" y="80" fill="#9ca3af" font-family="'JetBrains Mono', monospace" font-size="7">Requests supported currency</text>
+
+                            <rect x="254" y="92" width="180" height="28" fill="#0f172a"/>
+                            <text x="262" y="106" fill="#e5e7eb" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="700">Payment Verification</text>
+                            <text x="262" y="116" fill="#9ca3af" font-family="'JetBrains Mono', monospace" font-size="7">HMAC signature + webhooks</text>
+
+                            <rect x="254" y="128" width="180" height="28" fill="#0f172a"/>
+                            <text x="262" y="142" fill="#e5e7eb" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="700">Reconciliation Engine</text>
+                            <text x="262" y="152" fill="#9ca3af" font-family="'JetBrains Mono', monospace" font-size="7">Maps FX txns ↔ Order IDs</text>
+
+                            <rect x="254" y="164" width="180" height="30" fill="#0f172a" stroke="#10b981" stroke-width="1"/>
+                            <text x="262" y="179" fill="#10b981" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="700">Refund &amp; Status Sync</text>
+                            <text x="262" y="189" fill="#9ca3af" font-family="'JetBrains Mono', monospace" font-size="7">Managed outside native rail</text>
+
+                            <!-- Arrow 2 -->
+                            <path d="M454 115 h20 v-6 l12 12 l-12 12 v-6 h-20 z" fill="#10b981"/>
+
+                            <!-- Layer 3: Razorpay & Shopify Admin -->
+                            <rect x="492" y="20" width="168" height="190" fill="#161e2e" stroke="#10b981" stroke-width="2"/>
+                            <text x="502" y="42" fill="#10b981" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700">SETTLEMENT &amp; ADMIN</text>
+
+                            <rect x="502" y="56" width="148" height="34" fill="#0f172a" stroke="#f59e0b" stroke-width="1"/>
+                            <text x="510" y="72" fill="#f59e0b" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="700">Razorpay Gateway</text>
+                            <text x="510" y="83" fill="#9ca3af" font-family="'JetBrains Mono', monospace" font-size="7">Foreign-currency capture</text>
+
+                            <rect x="502" y="100" width="148" height="42" fill="#0f172a" stroke="#10b981" stroke-width="1"/>
+                            <text x="510" y="116" fill="#10b981" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="700">Shopify Admin API</text>
+                            <text x="510" y="128" fill="#9ca3af" font-family="'JetBrains Mono', monospace" font-size="7">Programmatic order create</text>
+                            <text x="510" y="137" fill="#9ca3af" font-family="'JetBrains Mono', monospace" font-size="7">&amp; payment state sync</text>
+
+                            <rect x="502" y="152" width="148" height="42" fill="#0f172a"/>
+                            <text x="510" y="168" fill="#38bdf8" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="700">Fulfillment Ready</text>
+                            <text x="510" y="180" fill="#9ca3af" font-family="'JetBrains Mono', monospace" font-size="7">Normal 3PL &amp; warehouse</text>
+                            <text x="510" y="189" fill="#9ca3af" font-family="'JetBrains Mono', monospace" font-size="7">workflow preserved</text>
+                        </svg>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 3: WHAT THIS UNLOCKS -->
+            <section id="what-this-unlocks" class="doc-section">
+                <h2 class="heading-anchor-group">
+                    <a href="#what-this-unlocks">
+                        <span>3. What this unlocks</span>
+                        <span class="anchor-icon">#</span>
+                    </a>
+                </h2>
+                <p class="section-lead-desc">Real international currency payment acceptance on Indian Shopify storefronts.</p>
+
+                <ul class="doc-list">
+                    <li><strong>Foreign-currency payment requests</strong>: Accept payments in supported international currencies directly via Razorpay's APIs instead of forcing international buyers back into INR.</li>
+                    <li><strong>No Shopify Payments or Adyen dependency</strong>: Indian stores can serve global markets without waiting on unsupported native gateway availability.</li>
+                    <li><strong>Consistent currency experience</strong>: Buyers pay in the foreign currency presented to them rather than hitting an unexpected conversion jump at the payment step.</li>
+                    <li><strong>Gateway-level flexibility</strong>: Currency availability scales directly with what is enabled on the merchant's Razorpay account configuration.</li>
+                    <li><strong>Preserved Shopify fulfillment flow</strong>: Orders created via Admin API enter the store's normal shipping, inventory, and 3PL pipelines cleanly.</li>
+                </ul>
+            </section>
+
+            <!-- SECTION 4: WHAT IT COSTS -->
+            <section id="what-it-costs" class="doc-section">
+                <h2 class="heading-anchor-group">
+                    <a href="#what-it-costs">
+                        <span>4. What it costs</span>
+                        <span class="anchor-icon">#</span>
+                    </a>
+                </h2>
+                <p class="section-lead-desc">One important distinction: this is an alternative payment flow, not a removal of Shopify's native checkout restriction.</p>
+
+                <ul class="doc-list">
+                    <li><strong>Does not modify native Shopify checkout</strong>: The custom app provides an independent payment path; it does not unlock arbitrary multi-currency gateways inside Shopify's native checkout or automatically turn transactions into native Shopify multi-currency orders.</li>
+                    <li><strong>Separate order creation</strong>: Because the payment executes outside Shopify's built-in checkout pipeline, the app must create the order in Shopify via the Admin API after payment confirmation.</li>
+                    <li><strong>Separate payment reconciliation</strong>: Foreign-currency Razorpay payment IDs, amounts, and settlement references must be tracked and matched against Shopify order records.</li>
+                    <li><strong>Separate refunds &amp; status synchronization</strong>: Issuing refunds, handling failures, and syncing payment states between Razorpay and Shopify must be engineered into the custom app rather than relying on native gateway hooks.</li>
+                    <li><strong>Razorpay account configuration</strong>: Supported foreign currencies remain subject to international payment enablement and settlement rules on the merchant's Razorpay account.</li>
+                </ul>
+
+                <p class="summary-note" style="margin-top: 16px; font-weight: 600; color: #f59e0b;">
+                    When the platform blocks the flow natively, owning the payment orchestration means owning order creation, reconciliation, refunds, and status sync too.
+                </p>
+            </section>
+
+            <!-- SECTION 5: HOW IT FITS TOGETHER -->
+            <section id="how-it-fits-together" class="doc-section">
+                <h2 class="heading-anchor-group">
+                    <a href="#how-it-fits-together">
+                        <span>5. How it fits together</span>
+                        <span class="anchor-icon">#</span>
+                    </a>
+                </h2>
+                <p class="section-lead-desc">Cart capture, Razorpay foreign-currency order creation, signature verification, and Shopify Admin order sync.</p>
+
+                <ul class="doc-list">
+                    <li><strong>Cart &amp; market capture</strong>: Storefront collects cart line items, shipping address, and the buyer's target foreign currency.</li>
+                    <li><strong>Custom app payment session</strong>: App backend validates inventory, computes totals in the selected currency, and verifies Razorpay currency support.</li>
+                    <li><strong>Razorpay Order API call</strong>: App creates a Razorpay Order in the foreign currency and initiates the Razorpay payment interface.</li>
+                    <li><strong>Cryptographic &amp; webhook verification</strong>: App verifies Razorpay payment signatures and listens to capture/failure webhooks to guarantee idempotency.</li>
+                    <li><strong>Shopify Admin order &amp; lifecycle sync</strong>: App creates the paid order in Shopify Admin, attaches payment metadata, and handles downstream refund and status synchronization.</li>
+                </ul>
+
+                <!-- PIXELATED DIAGRAM 2: FLOW CHART -->
+                <div class="pixel-diagram-card">
+                    <div class="pixel-diagram-header">
+                        <span class="diagram-tag" style="background: rgba(245, 158, 11, 0.15); color: #f59e0b;">DIAGRAM 2</span>
+                        <span class="diagram-title">Pipeline: Cart Capture → App Session → Razorpay API → Webhook Verify → Admin Order &amp; Refund Sync</span>
+                    </div>
+                    <div class="pixel-diagram-body">
+                        <svg viewBox="0 0 680 140" width="100%" height="auto" shape-rendering="crispEdges">
+                            <rect width="680" height="140" fill="#0b0f19"/>
+                            <rect width="680" height="140" fill="url(#pixel-grid-currency)"/>
+
+                            <!-- Node 1 -->
+                            <rect x="12" y="48" width="112" height="44" fill="#161e2e" stroke="#38bdf8" stroke-width="2"/>
+                            <text x="68" y="68" text-anchor="middle" fill="#38bdf8" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700">1. CART STATE</text>
+                            <text x="68" y="80" text-anchor="middle" fill="#9ca3af" font-family="'JetBrains Mono', monospace" font-size="7">Items &amp; FX Currency</text>
+
+                            <!-- Arrow 1 -->
+                            <path d="M128 66 h10 v-6 l8 8 l-8 8 v-6 h-10 z" fill="#38bdf8"/>
+
+                            <!-- Node 2 -->
+                            <rect x="150" y="48" width="112" height="44" fill="#161e2e" stroke="#f59e0b" stroke-width="2"/>
+                            <text x="206" y="68" text-anchor="middle" fill="#f59e0b" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700">2. APP SESSION</text>
+                            <text x="206" y="80" text-anchor="middle" fill="#9ca3af" font-family="'JetBrains Mono', monospace" font-size="7">Totals &amp; Validation</text>
+
+                            <!-- Arrow 2 -->
+                            <path d="M266 66 h10 v-6 l8 8 l-8 8 v-6 h-10 z" fill="#f59e0b"/>
+
+                            <!-- Node 3 -->
+                            <rect x="288" y="48" width="116" height="44" fill="#161e2e" stroke="#f59e0b" stroke-width="2"/>
+                            <text x="346" y="68" text-anchor="middle" fill="#f59e0b" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700">3. RAZORPAY API</text>
+                            <text x="346" y="80" text-anchor="middle" fill="#9ca3af" font-family="'JetBrains Mono', monospace" font-size="7">Foreign-Currency Pay</text>
+
+                            <!-- Arrow 3 -->
+                            <path d="M408 66 h10 v-6 l8 8 l-8 8 v-6 h-10 z" fill="#f59e0b"/>
+
+                            <!-- Node 4 -->
+                            <rect x="430" y="48" width="116" height="44" fill="#161e2e" stroke="#a855f7" stroke-width="2"/>
+                            <text x="488" y="68" text-anchor="middle" fill="#a855f7" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700">4. VERIFY HOOK</text>
+                            <text x="488" y="80" text-anchor="middle" fill="#9ca3af" font-family="'JetBrains Mono', monospace" font-size="7">HMAC &amp; Idempotency</text>
+
+                            <!-- Arrow 4 -->
+                            <path d="M550 66 h10 v-6 l8 8 l-8 8 v-6 h-10 z" fill="#a855f7"/>
+
+                            <!-- Node 5 -->
+                            <rect x="572" y="48" width="96" height="44" fill="#161e2e" stroke="#10b981" stroke-width="2"/>
+                            <text x="620" y="68" text-anchor="middle" fill="#10b981" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700">5. ADMIN SYNC</text>
+                            <text x="620" y="80" text-anchor="middle" fill="#9ca3af" font-family="'JetBrains Mono', monospace" font-size="7">Order &amp; Refunds</text>
+                        </svg>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 6: TECHNICAL CLARIFICATION -->
+            <section id="technical-clarification" class="doc-section">
+                <h2 class="heading-anchor-group">
+                    <a href="#technical-clarification">
+                        <span>6. Technical clarification &amp; boundaries</span>
+                        <span class="anchor-icon">#</span>
+                    </a>
+                </h2>
+                <p class="section-lead-desc">Separating the Shopify platform constraint, Magic Checkout's behavior, and what the custom app actually changes.</p>
+
+                <p>
+                    According to Shopify's official documentation (<em>Payments for international markets</em>), local-currency checkout is supported only through <strong>Shopify Payments</strong> or <strong>Adyen</strong>. With any other third-party payment provider, Shopify converts the checkout amount back to the store's default currency. That makes the boundary between the three layers explicit:
+                </p>
+
+                <div class="doc-table-wrapper" style="overflow-x: auto; margin: 20px 0;">
+                    <table class="doc-table" style="width: 100%; border-collapse: collapse; font-size: 0.9rem;">
+                        <thead>
+                            <tr style="border-bottom: 2px solid var(--border-color); text-align: left;">
+                                <th style="padding: 10px 14px; font-family: var(--font-mono); color: #f59e0b;">Layer</th>
+                                <th style="padding: 10px 14px; font-family: var(--font-mono); color: #38bdf8;">Currency Behavior</th>
+                                <th style="padding: 10px 14px; font-family: var(--font-mono); color: var(--text-primary);">Engineering Reality</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="border-bottom: 1px solid var(--border-color);">
+                                <td style="padding: 12px 14px; font-family: var(--font-mono); font-weight: 600; color: #ef4444;">Shopify Native Checkout</td>
+                                <td style="padding: 12px 14px; color: var(--text-secondary);">Local currency only via Shopify Payments or Adyen</td>
+                                <td style="padding: 12px 14px; color: var(--text-secondary);">Cannot independently enable multi-currency checkout for an arbitrary 3rd-party gateway; converts back to default currency (INR).</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid var(--border-color);">
+                                <td style="padding: 12px 14px; font-family: var(--font-mono); font-weight: 600; color: #ef4444;">Razorpay Magic Checkout</td>
+                                <td style="padding: 12px 14px; color: var(--text-secondary);">Follows Shopify checkout currency constraint</td>
+                                <td style="padding: 12px 14px; color: var(--text-secondary);">Bound by the same store-level constraint for this flow; replacing Magic Checkout with native checkout does not fix it.</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid var(--border-color);">
+                                <td style="padding: 12px 14px; font-family: var(--font-mono); font-weight: 600; color: #10b981;">Custom Shopify App + Razorpay APIs</td>
+                                <td style="padding: 12px 14px; color: var(--text-secondary);">Processes supported foreign currencies via Razorpay APIs</td>
+                                <td style="padding: 12px 14px; color: var(--text-secondary);">Alternative payment flow subject to Razorpay account config. Order creation, reconciliation, refunds &amp; status sync handled by the app.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- SECTION 7: IN PRACTICE -->
+            <section id="in-practice" class="doc-section">
+                <h2 class="heading-anchor-group">
+                    <a href="#in-practice">
+                        <span>7. In practice</span>
+                        <span class="anchor-icon">#</span>
+                    </a>
+                </h2>
+                <p class="section-lead-desc">An Indian Shopify store expanding internationally without Shopify Payments or Adyen.</p>
+
+                <p>
+                    An Indian Shopify merchant using Razorpay Magic Checkout needed international shoppers to complete payment in foreign currencies instead of being forced back to INR at checkout. Switching off Magic Checkout to use Shopify's standard checkout surfaced the exact same limitation — proving the blocker sat inside Shopify's checkout currency rules rather than Magic Checkout alone.
+                </p>
+
+                <p style="margin-top: 12px; font-weight: 600; color: var(--text-primary);">
+                    We bypassed the checkout payment bottleneck with a custom Shopify app built directly on Razorpay's APIs.
+                </p>
+
+                <div class="doc-callout" style="border-left-color: #f59e0b; margin: 24px 0;">
+                    <div class="callout-title" style="color: #f59e0b;">
+                        <svg class="px-icon" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#f59e0b" d="M6 1h4v2H6V1zM4 3h2v2H4V3zm6 0h2v2h-2V3zM3 5h2v6H3V5zm8 0h2v6h-2V5zM4 11h2v2H4v-2zm6 0h2v2h-2v-2zM6 13h4v2H6v-2z"/></svg>
+                        ARCHITECTURAL OUTCOMES
+                    </div>
+                    <ul class="doc-list" style="margin-top: 8px;">
+                        <li><strong>Foreign-currency payment support unlocked</strong> using Razorpay's APIs within the merchant's enabled Razorpay account currencies.</li>
+                        <li><strong>No forced INR fallback</strong> on international orders routed through the custom payment flow.</li>
+                        <li><strong>Automated Shopify Admin order creation</strong> triggered cleanly after cryptographic payment and webhook verification.</li>
+                        <li><strong>Dedicated reconciliation &amp; refund pipeline</strong> keeping payment status, transaction references, and refunds synchronized between Razorpay and Shopify.</li>
+                    </ul>
+                </div>
+
+                <!-- PIXELATED DIAGRAM 3: BEFORE / AFTER CHART -->
+                <div class="pixel-diagram-card">
+                    <div class="pixel-diagram-header">
+                        <span class="diagram-tag" style="background: rgba(245, 158, 11, 0.15); color: #f59e0b;">DIAGRAM 3</span>
+                        <span class="diagram-title">Before / after: Checkout-level INR conversion lock vs. independent Razorpay API flow</span>
+                    </div>
+                    <div class="pixel-diagram-body">
+                        <svg viewBox="0 0 680 180" width="100%" height="auto" shape-rendering="crispEdges">
+                            <rect width="680" height="180" fill="#0b0f19"/>
+                            <rect width="680" height="180" fill="url(#pixel-grid-currency)"/>
+
+                            <!-- Before -->
+                            <text x="30" y="32" fill="#ef4444" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">BEFORE: NATIVE CHECKOUT / MAGIC CHECKOUT (PLATFORM CURRENCY LOCK)</text>
+                            <rect x="30" y="44" width="620" height="32" fill="#1e1e2e" stroke="#ef4444" stroke-width="1.5"/>
+                            <text x="44" y="64" fill="#ef4444" font-family="'JetBrains Mono', monospace" font-size="10">⚠ No Shopify Payments / Adyen → Amount forced back to INR on payment step</text>
+
+                            <!-- Divider line -->
+                            <line x1="30" y1="94" x2="650" y2="94" stroke="#1f2937" stroke-width="1"/>
+
+                            <!-- After -->
+                            <text x="30" y="118" fill="#10b981" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">AFTER: CUSTOM SHOPIFY APP + RAZORPAY APIS (INDEPENDENT PAYMENT FLOW)</text>
+                            <rect x="30" y="130" width="620" height="36" fill="#161e2e" stroke="#10b981" stroke-width="1.5"/>
+                            <text x="44" y="152" fill="#10b981" font-family="'JetBrains Mono', monospace" font-size="10">✔ Foreign-currency Razorpay API request • Verified webhooks • Admin order &amp; refund sync</text>
+                        </svg>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 8: WHERE THIS FITS -->
+            <section id="where-this-fits" class="doc-section">
+                <h2 class="heading-anchor-group">
+                    <a href="#where-this-fits">
+                        <span>8. Where this fits</span>
+                        <span class="anchor-icon">#</span>
+                    </a>
+                </h2>
+                <p class="section-lead-desc">Store profiles where an independent multi-currency payment flow makes engineering sense.</p>
+
+                <div class="doc-table-wrapper" style="overflow-x: auto; margin: 20px 0;">
+                    <table class="doc-table" style="width: 100%; border-collapse: collapse; font-size: 0.9rem;">
+                        <thead>
+                            <tr style="border-bottom: 2px solid var(--border-color); text-align: left;">
+                                <th style="padding: 10px 14px; font-family: var(--font-mono); color: #f59e0b;">Scenario</th>
+                                <th style="padding: 10px 14px; font-family: var(--font-mono); color: var(--text-primary);">Why Custom Razorpay Flow Fits</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="border-bottom: 1px solid var(--border-color);">
+                                <td style="padding: 12px 14px; font-weight: 600; color: var(--text-primary);">Indian D2C Global Exporters</td>
+                                <td style="padding: 12px 14px; color: var(--text-secondary);">Base currency in INR without Shopify Payments/Adyen, selling to US, UK, EU, or GCC buyers.</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid var(--border-color);">
+                                <td style="padding: 12px 14px; font-weight: 600; color: var(--text-primary);">Magic Checkout Stores</td>
+                                <td style="padding: 12px 14px; color: var(--text-secondary);">Merchants retaining domestic Magic Checkout flows while routing international carts through foreign-currency Razorpay APIs.</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid var(--border-color);">
+                                <td style="padding: 12px 14px; font-weight: 600; color: var(--text-primary);">High-AOV Cross-Border Catalogs</td>
+                                <td style="padding: 12px 14px; color: var(--text-secondary);">Jewelry, apparel, and specialty goods where sudden INR checkout conversion hurts international buyer trust.</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid var(--border-color);">
+                                <td style="padding: 12px 14px; font-weight: 600; color: var(--text-primary);">Multi-Region B2B / Custom Orders</td>
+                                <td style="padding: 12px 14px; color: var(--text-secondary);">Orders requiring explicit foreign-currency invoicing, Razorpay reconciliation, and Admin API status sync.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- SECTION 9: THE BOTTOM LINE -->
+            <section id="the-bottom-line" class="doc-section">
+                <h2 class="heading-anchor-group">
+                    <a href="#the-bottom-line">
+                        <span>9. The bottom line</span>
+                        <span class="anchor-icon">#</span>
+                    </a>
+                </h2>
+                
+                <p style="font-size: 1.05rem; line-height: 1.7; color: var(--text-primary); margin-top: 16px;">
+                    Swapping Magic Checkout for Shopify's native checkout won't solve multi-currency acceptance on an Indian Shopify store — the currency restriction lives at Shopify's checkout layer itself. Building a custom Shopify application around Razorpay's APIs unlocks foreign-currency payments independently of native checkout, provided you engineer order creation, payment reconciliation, refunds, and status synchronization as first-class parts of the app.
+                </p>
+            </section>
+
+            <!-- SECTION 10: NEXT STEPS -->
+            <section id="next-steps" class="doc-section">
+                <h2 class="heading-anchor-group">
+                    <a href="#next-steps">
+                        <span>10. Next steps</span>
+                        <span class="anchor-icon">#</span>
+                    </a>
+                </h2>
+                <p class="section-lead-desc">Architecture blueprints and synchronization specs for the custom payment flow.</p>
+
+                <div class="gated-links-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-top: 20px;">
+                    
+                    <div class="gated-link-card">
+                        <div class="gated-badge" style="color: #f59e0b; border-color: rgba(245, 158, 11, 0.3); background: rgba(245, 158, 11, 0.12);">GATED SPEC</div>
+                        <h3 class="gated-title">Razorpay multi-currency account &amp; API prerequisites</h3>
+                        <span class="gated-lock-text">Requires integration spec access ↗</span>
+                    </div>
+
+                    <div class="gated-link-card">
+                        <div class="gated-badge" style="color: #f59e0b; border-color: rgba(245, 158, 11, 0.3); background: rgba(245, 158, 11, 0.12);">GATED PAYLOAD</div>
+                        <h3 class="gated-title">Webhook verification &amp; Admin GraphQL order creation</h3>
+                        <span class="gated-lock-text">Requires backend blueprint access ↗</span>
+                    </div>
+
+                    <div class="gated-link-card">
+                        <div class="gated-badge" style="color: #f59e0b; border-color: rgba(245, 158, 11, 0.3); background: rgba(245, 158, 11, 0.12);">GATED SPEC</div>
+                        <h3 class="gated-title">Payment reconciliation &amp; refund state machine</h3>
+                        <span class="gated-lock-text">Requires ledger schema access ↗</span>
+                    </div>
+
+                    <a href="/contact.html" class="gated-link-card" style="text-decoration: none;">
+                        <div class="gated-badge" style="color: #10b981; border-color: rgba(16, 185, 129, 0.3); background: rgba(16, 185, 129, 0.12);">ARCHITECTURE REVIEW</div>
+                        <h3 class="gated-title">Discuss a custom multi-currency flow for your store</h3>
+                        <span class="gated-lock-text">Get in touch →</span>
+                    </a>
+
+                </div>
+            </section>
+
+            <!-- LINKS FOOTER -->
+            <section id="links" class="doc-section" style="margin-top: 48px;">
+                <hr class="doc-divider">
+                <div style="display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap;">
+                    <a href="/projects.html" style="color: #f59e0b; font-family: var(--font-mono); font-size: 0.9rem;">← Back to Projects</a>
+                    <a href="https://github.com/Atul8007" target="_blank" rel="noopener" style="color: var(--text-secondary); font-family: var(--font-mono); font-size: 0.85rem;">GitHub Profile ↗</a>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- RIGHT TOC "ON THIS PAGE" -->
+        <aside class="doc-toc" id="doc-toc">
+            <div class="toc-inner">
+                <div class="toc-title">ON THIS PAGE</div>
+                <ul class="toc-links">
+                    <li><a href="#the-limit" class="toc-link active">1. The limit</a></li>
+                    <li><a href="#the-unlock" class="toc-link">2. The unlock</a></li>
+                    <li><a href="#what-this-unlocks" class="toc-link">3. What this unlocks</a></li>
+                    <li><a href="#what-it-costs" class="toc-link">4. What it costs</a></li>
+                    <li><a href="#how-it-fits-together" class="toc-link">5. How it fits together</a></li>
+                    <li><a href="#technical-clarification" class="toc-link">6. Technical clarification</a></li>
+                    <li><a href="#in-practice" class="toc-link">7. In practice</a></li>
+                    <li><a href="#where-this-fits" class="toc-link">8. Where this fits</a></li>
+                    <li><a href="#the-bottom-line" class="toc-link">9. The bottom line</a></li>
+                    <li><a href="#next-steps" class="toc-link">10. Next steps</a></li>
+                </ul>
+            </div>
+        </aside>
+
+    </div>
+
+    <!-- COMMAND PALETTE SEARCH MODAL -->
+    <div class="search-modal" id="search-modal" aria-hidden="true" role="dialog">
+        <div class="search-modal-backdrop" id="search-backdrop"></div>
+        <div class="search-palette">
+            <div class="search-input-wrapper">
+                <svg class="px-icon" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="currentColor" d="M5 2h5v1H5V2zM3 4h2v1H3V4zM2 6h1v5H2V6zm1 5h2v1H3v-1zm2 1h5v1H5v-1zm5-1h2v1h-2v-1zm1-5h1v5h-1V6zm-1-2h1v1h-1V4zM10 10l5 5h-1l-5-5h1zm2 3l3 3h-1l-3-3h1z"/></svg>
+                <input type="text" class="search-input" id="search-input" placeholder="Search docs..." autocomplete="off">
+            </div>
+            <div class="search-results" id="search-results"></div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="doc-footer">
+        <div class="doc-footer-container">
+            <div class="footer-brand">
+                <svg class="px-icon brand-pixel-logo" viewBox="0 0 16 16" shape-rendering="crispEdges">
+                    <path fill="#10b981" d="M7 1h2v2H7V1zm-2 2h2v2H5V3zm6 0h-2v2h2V3zm-8 2h2v2H3V5zm10 0h-2v2h2V5zm-10 2h2v2H3V7zm10 0h-2v2h2V7zm-8 2h2v2H5V9zm6 0h-2v2h2V9zm-4 2h2v2H7v-2z"/>
+                </svg>
+                <span>ATUL MUNDAKKAL / portfolio</span>
+            </div>
+            <div class="footer-links">
+                <a href="/index.html">Overview</a>
+                <a href="/projects.html">Projects</a>
+                <a href="/contact.html">Contact</a>
+                <a href="https://github.com/Atul8007" target="_blank" rel="noopener">GitHub</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/script.js?v=6.0.0"></script>
+</body>
+</html>
+
